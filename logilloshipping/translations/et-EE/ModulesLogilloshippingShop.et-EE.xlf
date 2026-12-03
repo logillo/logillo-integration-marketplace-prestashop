@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="logilloshipping" source-language="en-US" target-language="et-EE" datatype="plaintext">
+    <body>
+      <trans-unit id="adb91a71505061f802414c0494f83767">
+        <source>To a parcel terminal you choose</source>
+        <target>Sinu valitud pakiautomaati</target>
+      </trans-unit>
+      <trans-unit id="1a0e8b537a0d4665aa8b2f06fc7b7f44">
+        <source>To your address</source>
+        <target>Sinu aadressile</target>
+      </trans-unit>
+      <trans-unit id="5ed8422275cfafe3c8b9d361076fcc54">
+        <source>Choose a parcel terminal</source>
+        <target>Vali pakiautomaat</target>
+      </trans-unit>
+      <trans-unit id="815e01d022e21768870be76dd500ffca">
+        <source>Search by city, street or name</source>
+        <target>Otsi linna, tänava või nime järgi</target>
+      </trans-unit>
+      <trans-unit id="2b6eadbbdb856b53ff80b60617fe661b">
+        <source>No parcel terminal matches.</source>
+        <target>Sobivat pakiautomaati ei leitud.</target>
+      </trans-unit>
+      <trans-unit id="72eef07683c9beb99c8245bd950b3809">
+        <source>Loading parcel terminals…</source>
+        <target>Laadin pakiautomaate…</target>
+      </trans-unit>
+      <trans-unit id="6b8f0bd6254b48d28affe7afdce29bcb">
+        <source>%count% more — keep typing to narrow the list.</source>
+        <target>Veel %count% — kirjuta edasi, et nimekirja kitsendada.</target>
+      </trans-unit>
+      <trans-unit id="32e0dbdad57ca6d14254c261cd10675e">
+        <source>Checking the parcel terminal…</source>
+        <target>Kontrollin pakiautomaati…</target>
+      </trans-unit>
+      <trans-unit id="fb237b955730971f9943412850952bc1">
+        <source>Choose a parcel terminal.</source>
+        <target>Vali pakiautomaat.</target>
+      </trans-unit>
+      <trans-unit id="4540f92b57e2895f973e4febb7261bfb">
+        <source>This parcel terminal cannot take your order. Choose another one.</source>
+        <target>See pakiautomaat ei saa sinu tellimust vastu võtta. Vali mõni teine.</target>
+      </trans-unit>
+      <trans-unit id="7e8f6003dda0bebc97737483bab0f352">
+        <source>A phone number is needed for delivery to a parcel terminal: the terminal sends its code to it. Add one to your delivery address.</source>
+        <target>Pakiautomaati tarnimiseks on vaja telefoninumbrit: automaat saadab sellele koodi. Lisa see oma tarneaadressile.</target>
+      </trans-unit>
+      <trans-unit id="26a90c5cbf46d84ca9d5163784fe8ec6">
+        <source>delivery by %date%</source>
+        <target>kohale hiljemalt %date%</target>
+      </trans-unit>
+      <trans-unit id="fbe66516c41bb2ea8e0856faa03d432d">
+        <source>Parcel terminal:</source>
+        <target>Pakiautomaat:</target>
+      </trans-unit>
+      <trans-unit id="2b3f6dc3a1effc14d1e67b55d5c2b6dd">
+        <source>Track your parcel:</source>
+        <target>Jälgi oma pakki:</target>
+      </trans-unit>
+      <trans-unit id="c7e0a461f48780944c13e8b5b2b2c407">
+        <source>the carrier's tracking page</source>
+        <target>vedaja jälgimisleht</target>
+      </trans-unit>
+      <trans-unit id="estimate-0">
+        <source>1 business day</source>
+        <target>1 tööpäev</target>
+      </trans-unit>
+      <trans-unit id="estimate-1">
+        <source>%span% business days</source>
+        <target>%span% tööpäeva</target>
+      </trans-unit>
+      <trans-unit id="estimate-2">
+        <source>1 day</source>
+        <target>1 päev</target>
+      </trans-unit>
+      <trans-unit id="estimate-3">
+        <source>%span% days</source>
+        <target>%span% päeva</target>
+      </trans-unit>
+      <trans-unit id="estimate-4">
+        <source>1 hour</source>
+        <target>1 tund</target>
+      </trans-unit>
+      <trans-unit id="estimate-5">
+        <source>%span% hours</source>
+        <target>%span% tundi</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

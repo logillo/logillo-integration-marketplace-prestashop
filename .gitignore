@@ -1,0 +1,10 @@
+# Build output
+/dist/
+
+# What PrestaShop writes into the module folder
+logilloshipping/config.xml
+logilloshipping/config_*.xml
+
+# OS and editor cruft
+.DS_Store
+.idea/

@@ -1,0 +1,45 @@
+<?php
+namespace Logillo\PrestaShop\Controller;
+
+use Logillo\Marketplace\ApiError;
+use Logillo\PrestaShop\Logillo;
+use Logillo\PrestaShop\Orders;
+use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
+use Symfony\Component\HttpFoundation\Request;
+
+if (!defined('_PS_VERSION_')) {
+    exit;
+}
+
+/**
+ * "Book with Logillo" on the orders selected in the orders list.
+ */
+class BulkBookController extends FrameworkBundleAdminController
+{
+    public function bookAction(Request $request)
+    {
+        $t = Logillo::translator();
+        $booked = [];
+        $failed = [];
+        foreach ((array) $request->request->all('order_orders_bulk') as $id) {
+            $order = new \Order((int) $id);
+            if (!\Validate::isLoadedObject($order)) {
+                continue;
+            }
+            try {
+                $row = Orders::book($order);
+                $booked[] = $order->reference . ': ' . $row['booking_number'];
+            } catch (\Exception $e) {
+                $failed[] = $order->reference . ': ' . ($e instanceof ApiError ? $e->describe() : $e->getMessage());
+            }
+        }
+        if ($booked) {
+            $this->addFlash('success', $t->trans('Booked with Logillo: %orders%', ['%orders%' => implode(', ', $booked)], 'Modules.Logilloshipping.Admin'));
+        }
+        if ($failed) {
+            $this->addFlash('error', $t->trans('Not booked: %orders%', ['%orders%' => implode('; ', $failed)], 'Modules.Logilloshipping.Admin'));
+        }
+
+        return $this->redirectToRoute('admin_orders_index');
+    }
+}

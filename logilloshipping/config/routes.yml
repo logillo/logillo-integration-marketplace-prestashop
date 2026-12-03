@@ -1,0 +1,7 @@
+logilloshipping_bulk_book:
+  path: /logilloshipping/orders/book
+  methods: [POST]
+  defaults:
+    _controller: 'Logillo\PrestaShop\Controller\BulkBookController::bookAction'
+    _legacy_controller: AdminLogilloShipping
+    _legacy_link: AdminLogilloShipping:bulkBook

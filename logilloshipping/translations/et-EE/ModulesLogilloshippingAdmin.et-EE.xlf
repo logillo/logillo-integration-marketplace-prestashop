@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="logilloshipping" source-language="en-US" target-language="et-EE" datatype="plaintext">
+    <body>
+      <trans-unit id="fb6fa112cc0bdee83846b6c4e927bed0">
+        <source>Logillo Shipping for PrestaShop</source>
+        <target>Logillo Shipping for PrestaShop</target>
+      </trans-unit>
+      <trans-unit id="a86adb106d6c591c7cfee00d9a13f4f4">
+        <source>Live Logillo transport prices at checkout, parcel terminals, booking from the order, carrier labels and tracking.</source>
+        <target>Logillo jooksvad transpordihinnad kassas, pakiautomaadid, broneerimine tellimuselt, vedajate sildid ja jälgimine.</target>
+      </trans-unit>
+      <trans-unit id="a6d279dbf0af693480e37d90f17d9029">
+        <source>Logillo Shipping needs PHP 7.4 or newer.</source>
+        <target>Logillo Shipping vajab PHP 7.4 või uuemat.</target>
+      </trans-unit>
+      <trans-unit id="429ad35cf72030bb2817dd73fa7ba364">
+        <source>Order %order% booked with Logillo: %number%.</source>
+        <target>Tellimus %order% broneeriti Logillos: %number%.</target>
+      </trans-unit>
+      <trans-unit id="2833dbab8093532aa281d6e7bb120a36">
+        <source>Logillo status: %status%.</source>
+        <target>Logillo olek: %status%.</target>
+      </trans-unit>
+      <trans-unit id="f5f06a1eab1da78195cf884178cf0baf">
+        <source>The order is not booked with Logillo.</source>
+        <target>Tellimust pole Logillos broneeritud.</target>
+      </trans-unit>
+      <trans-unit id="c3f5bb7ec1f6855361537c508c0c2900">
+        <source>The label could not be fetched: %reason%</source>
+        <target>Silti ei õnnestunud alla laadida: %reason%</target>
+      </trans-unit>
+      <trans-unit id="e46a2d2fde7f70336218a471516efe63">
+        <source>The carrier is still producing the label. Try again in %seconds% seconds.</source>
+        <target>Vedaja koostab silti veel. Proovi uuesti %seconds% sekundi pärast.</target>
+      </trans-unit>
+      <trans-unit id="cbe701b8da0ead3c572a60947a9280d9">
+        <source>Checking…</source>
+        <target>Kontrollin…</target>
+      </trans-unit>
+      <trans-unit id="a3908b97001e25eb602072bc660bdc4d">
+        <source>The check could not run.</source>
+        <target>Kontrolli ei õnnestunud käivitada.</target>
+      </trans-unit>
+      <trans-unit id="40db8116c960bfbcdf7f594262b40659">
+        <source>The sync stopped. Press Sync networks to go on.</source>
+        <target>Sünkroonimine peatus. Jätkamiseks vajuta „Sünkrooni võrgud”.</target>
+      </trans-unit>
+      <trans-unit id="e57aae0acc0a15cf30b67b7d4b95baf6">
+        <source>Connected to %company%.</source>
+        <target>Ühendatud: %company%.</target>
+      </trans-unit>
+      <trans-unit id="988cbf5dfdf931732a6f7107912df684">
+        <source>Not connected yet: save a key to connect.</source>
+        <target>Pole veel ühendatud: ühendamiseks salvesta võti.</target>
+      </trans-unit>
+      <trans-unit id="01e583fe28a1b3ba903261088e651b22">
+        <source>Installed: %version%.</source>
+        <target>Paigaldatud: %version%.</target>
+      </trans-unit>
+      <trans-unit id="62fc259513c35c38da6ba11b09b0d016">
+        <source>Newest: %version%.</source>
+        <target>Uusim: %version%.</target>
+      </trans-unit>
+      <trans-unit id="c2cc7082a89c1ad6631a2f66af5f00c0">
+        <source>Connection</source>
+        <target>Ühendus</target>
+      </trans-unit>
+      <trans-unit id="2bddf7b035d3fdbeff91d40054d1c645">
+        <source>Create an integration under My Company → Integrations in the Logillo portal, give it the role Logistician and an API key, and paste the key here.</source>
+        <target>Loo Logillo portaalis jaotises Minu ettevõte → Integratsioonid integratsioon, anna sellele roll Logistician ja API-võti ning kleebi võti siia.</target>
+      </trans-unit>
+      <trans-unit id="656a6828d7ef1bb791e42087c4b5ee6e">
+        <source>API key</source>
+        <target>API-võti</target>
+      </trans-unit>
+      <trans-unit id="f447ac856e7e72435904956e3b15f433">
+        <source>Region</source>
+        <target>Piirkond</target>
+      </trans-unit>
+      <trans-unit id="aa5e8d3aa35ce47aafc0bf3023beea5c">
+        <source>The Logillo region your company is in. Logillo tells you which.</source>
+        <target>Sinu ettevõtte Logillo piirkond. Logillo ütleb, milline.</target>
+      </trans-unit>
+      <trans-unit id="39838db537c95bc8df810c5601601d5b">
+        <source>Test connection</source>
+        <target>Testi ühendust</target>
+      </trans-unit>
+      <trans-unit id="5bd5653a293047d0f30cdf1bcc236e13">
+        <source>Courier prices</source>
+        <target>Kulleri hinnad</target>
+      </trans-unit>
+      <trans-unit id="3601146c4e948c32b6424d2c0a7f0118">
+        <source>Price</source>
+        <target>Hind</target>
+      </trans-unit>
+      <trans-unit id="487545b0e707cf757fd4306ad208104d">
+        <source>Logillo's live price, with your markup</source>
+        <target>Logillo jooksev hind koos sinu juurdehindlusega</target>
+      </trans-unit>
+      <trans-unit id="16c369ad4d6b79bcb932e41a09a8d5f6">
+        <source>The carrier's own price in PrestaShop</source>
+        <target>Vedaja enda hind PrestaShopis</target>
+      </trans-unit>
+      <trans-unit id="0940e6f292d5f54f3561450169d8519f">
+        <source>At its own price, booking takes the cheapest courier service of the carrier’s speed.</source>
+        <target>Oma hinnaga valitakse broneerimisel vedaja kiiruse odavaim kulleriteenus.</target>
+      </trans-unit>
+      <trans-unit id="6bb24468956384c482a8b5a901fb6383">
+        <source>Offer</source>
+        <target>Pakkumine</target>
+      </trans-unit>
+      <trans-unit id="531661aa5f463b230e9eb994c83cf40f">
+        <source>One carrier per speed (economy, standard, express)</source>
+        <target>Üks vedaja iga kiiruse jaoks (ökonoomne, standard, ekspress)</target>
+      </trans-unit>
+      <trans-unit id="73dafff88c6a659d52e9164c50980927">
+        <source>One carrier, the cheapest service</source>
+        <target>Üks vedaja, odavaim teenus</target>
+      </trans-unit>
+      <trans-unit id="61663cd7a2bb500bba2ee79447c936e7">
+        <source>Sync networks adds the carriers the choice needs.</source>
+        <target>„Sünkrooni võrgud” lisab valikuks vajalikud vedajad.</target>
+      </trans-unit>
+      <trans-unit id="e51e08a727173e8719e480316459991e">
+        <source>Markup</source>
+        <target>Juurdehindlus</target>
+      </trans-unit>
+      <trans-unit id="f85d6803bee288067cd9d4f5fb7ca0b2">
+        <source>Added to Logillo's price, which excludes VAT.</source>
+        <target>Lisatakse Logillo hinnale, mis on käibemaksuta.</target>
+      </trans-unit>
+      <trans-unit id="c447d6d248dc3e045db042505cf7c44c">
+        <source>Markup, fixed amount</source>
+        <target>Juurdehindlus, fikseeritud summa</target>
+      </trans-unit>
+      <trans-unit id="e330d79188424cea44dd494452bff757">
+        <source>Round up to</source>
+        <target>Ümarda üles</target>
+      </trans-unit>
+      <trans-unit id="d4b644ceb41c3a19d874ee330ac45f97">
+        <source>No rounding</source>
+        <target>Ümardamata</target>
+      </trans-unit>
+      <trans-unit id="b20ff709c768f8682c9b59970bc48000">
+        <source>Wait for prices</source>
+        <target>Hindade ootamine</target>
+      </trans-unit>
+      <trans-unit id="a7e48be6443bd957f84405ea6623ce0e">
+        <source>How long checkout waits for the carriers. Most answer within 10 seconds.</source>
+        <target>Kui kaua kassa vedajaid ootab. Enamik vastab 10 sekundi jooksul.</target>
+      </trans-unit>
+      <trans-unit id="783e8e29e6a8c3e22baa58a19420eb4f">
+        <source>seconds</source>
+        <target>sekundit</target>
+      </trans-unit>
+      <trans-unit id="1d6af794b2599c1407a83029a09d1ecf">
+        <source>Carriers</source>
+        <target>Vedajad</target>
+      </trans-unit>
+      <trans-unit id="80097e333aa592c63915071a7374d5d1">
+        <source>Sync networks adds the courier and a carrier for each parcel terminal network your Logillo contract delivers to, switched off, for you to review in Shipping → Carriers. Carriers you have are never changed.</source>
+        <target>„Sünkrooni võrgud” lisab kulleri ja iga pakiautomaatide võrgu jaoks, kuhu sinu Logillo leping toimetab, vedaja — välja lülitatuna, et saaksid need jaotises Saatmine → Kullerid üle vaadata. Olemasolevaid vedajaid ei muudeta kunagi.</target>
+      </trans-unit>
+      <trans-unit id="7d31b889f188f7a627c4171f082f8290">
+        <source>Default parcel terminal price</source>
+        <target>Pakiautomaadi vaikehind</target>
+      </trans-unit>
+      <trans-unit id="6ce34b6d2191d5c22903c1bb85eee63e">
+        <source>The price of a parcel terminal carrier the sync adds, until you change it in Shipping → Carriers.</source>
+        <target>Sünkroonimisel lisatud pakiautomaadi vedaja hind, kuni sa seda jaotises Saatmine → Kullerid muudad.</target>
+      </trans-unit>
+      <trans-unit id="d15b505cce09406de9f918cb1f8c641c">
+        <source>Collection</source>
+        <target>Pealekorje</target>
+      </trans-unit>
+      <trans-unit id="e9bdf186b68d731cbb6116bcc0566ba3">
+        <source>Where carriers collect your parcels. Blank address fields take the shop’s address from Shop Parameters → Contact → Stores. Carriers need a contact phone to book.</source>
+        <target>Kust vedajad sinu pakid peale võtavad. Tühjad aadressiväljad võtavad poe aadressi jaotisest Poe parameetrid → Kontakt → Kauplused. Broneerimiseks vajavad vedajad kontaktisiku telefoni.</target>
+      </trans-unit>
+      <trans-unit id="1c76cbfe21c6f44c1d1e59d54f3e4420">
+        <source>Company</source>
+        <target>Ettevõte</target>
+      </trans-unit>
+      <trans-unit id="257548fcc33881767d79aa21a473a78a">
+        <source>Contact person</source>
+        <target>Kontaktisik</target>
+      </trans-unit>
+      <trans-unit id="17dbcc4e602d1774aa247db06c755fe5">
+        <source>Contact phone</source>
+        <target>Kontaktisiku telefon</target>
+      </trans-unit>
+      <trans-unit id="01ed8a4015b45aa03653c53de46e37ee">
+        <source>Contact email</source>
+        <target>Kontaktisiku e-post</target>
+      </trans-unit>
+      <trans-unit id="d61ebdd8a0c0cd57c22455e9f0918c65">
+        <source>Street</source>
+        <target>Tänav</target>
+      </trans-unit>
+      <trans-unit id="ed0849e16f28981dc849d82603901234">
+        <source>Street, second line</source>
+        <target>Tänav, teine rida</target>
+      </trans-unit>
+      <trans-unit id="57d056ed0984166336b7879c2af3657f">
+        <source>City</source>
+        <target>Linn</target>
+      </trans-unit>
+      <trans-unit id="8bcdc441379cbf584638b0589a3f9adb">
+        <source>Postcode</source>
+        <target>Postiindeks</target>
+      </trans-unit>
+      <trans-unit id="d5aea6257900e0b66f0d407fbbe271aa">
+        <source>Country code</source>
+        <target>Riigikood</target>
+      </trans-unit>
+      <trans-unit id="6b82ec33b38ea5c72b4c423e616973f8">
+        <source>Two letters, such as EE.</source>
+        <target>Kaks tähte, näiteks EE.</target>
+      </trans-unit>
+      <trans-unit id="734654a25aabcbc8a6086c962bb8b882">
+        <source>Days to prepare an order</source>
+        <target>Päevi tellimuse ettevalmistamiseks</target>
+      </trans-unit>
+      <trans-unit id="4af2975487f32d604bfd4f453fc15b68">
+        <source>Working days between the order and its collection.</source>
+        <target>Tööpäevi tellimuse ja selle pealekorje vahel.</target>
+      </trans-unit>
+      <trans-unit id="67b0d56599516e08861725cd89e0a517">
+        <source>Same-day cut-off</source>
+        <target>Sama päeva tähtaeg</target>
+      </trans-unit>
+      <trans-unit id="f5185285252bbc143d60bd9bd7d9dc54">
+        <source>Orders after this time (HH:MM) are collected on the next working day.</source>
+        <target>Pärast seda kellaaega (HH:MM) tehtud tellimused võetakse peale järgmisel tööpäeval.</target>
+      </trans-unit>
+      <trans-unit id="aa0ea1a8f8fb505f0e1d16cd96a28f5b">
+        <source>Order the courier with the booking</source>
+        <target>Telli kuller koos broneeringuga</target>
+      </trans-unit>
+      <trans-unit id="6dab9583534786b3123b5f06f8084ec5">
+        <source>For services the courier collects on request. Leave it off when you hand parcels in yourself or have a regular pickup.</source>
+        <target>Teenustele, mille puhul kuller tuleb pakile järele tellimise peale. Jäta välja lülitatuks, kui viid pakid ise kohale või sul on püsiv pealekorje.</target>
+      </trans-unit>
+      <trans-unit id="5f02e153c41e40c9f4301f6a6b075b76">
+        <source>Parcels ready from</source>
+        <target>Pakid valmis alates</target>
+      </trans-unit>
+      <trans-unit id="599c347012a607f6ff0cf3f329bc69a1">
+        <source>Collect by</source>
+        <target>Pealekorje hiljemalt</target>
+      </trans-unit>
+      <trans-unit id="3e9e1484cdd872f48f218fcf0a0ac882">
+        <source>Parcels</source>
+        <target>Pakid</target>
+      </trans-unit>
+      <trans-unit id="5e2a3d5ff661684c5f9aeaf647eab6e2">
+        <source>An order ships as one box, grown to fit its largest product, split into more boxes when it is heavier than the limit. Give your products weights and sizes for the best prices.</source>
+        <target>Tellimus saadetakse ühe kastina, mis suureneb suurima toote mõõtu, ja jagatakse mitmeks kastiks, kui see on piirangust raskem. Parimate hindade saamiseks lisa toodetele kaal ja mõõdud.</target>
+      </trans-unit>
+      <trans-unit id="6b1ac1a60cd8c2138186f15f7fa16586">
+        <source>Box length</source>
+        <target>Kasti pikkus</target>
+      </trans-unit>
+      <trans-unit id="a676a52506a4b5016fdd0c844e60d8d4">
+        <source>Box width</source>
+        <target>Kasti laius</target>
+      </trans-unit>
+      <trans-unit id="aab9bd592fa5aa0d179b63570ae0deca">
+        <source>Box height</source>
+        <target>Kasti kõrgus</target>
+      </trans-unit>
+      <trans-unit id="19aa7440c5297703cb1c41efb4c32088">
+        <source>Packaging weight per box</source>
+        <target>Pakendi kaal kasti kohta</target>
+      </trans-unit>
+      <trans-unit id="b18792195306cd0700eef623d803354f">
+        <source>Weight of a product without one</source>
+        <target>Kaaluta toote kaal</target>
+      </trans-unit>
+      <trans-unit id="a951a52af29318fb13a61af6825fb645">
+        <source>Heaviest box</source>
+        <target>Raskeim kast</target>
+      </trans-unit>
+      <trans-unit id="9a9d6ee28d824b20c262f92e0df4c7c5">
+        <source>Orders and updates</source>
+        <target>Tellimused ja uuendused</target>
+      </trans-unit>
+      <trans-unit id="ca4f9a7d089c3fc6088adec6c359c2d7">
+        <source>Mark the order shipped when the carrier has the parcel</source>
+        <target>Märgi tellimus saadetuks, kui pakk on vedaja käes</target>
+      </trans-unit>
+      <trans-unit id="f4c9ec9e6ab5988f8b367103d99f58e2">
+        <source>Mark the order delivered when the carrier delivers it</source>
+        <target>Märgi tellimus kohale toimetatuks, kui vedaja selle kohale toimetab</target>
+      </trans-unit>
+      <trans-unit id="c2cd32f7a6d1460ab4767418d490b183">
+        <source>Install new versions automatically</source>
+        <target>Paigalda uued versioonid automaatselt</target>
+      </trans-unit>
+      <trans-unit id="dd9d28bfefd68e9dd263dcac9a515831">
+        <source>Update now</source>
+        <target>Uuenda kohe</target>
+      </trans-unit>
+      <trans-unit id="005dcb352231c20934840a0fcaedfde0">
+        <source>Log price searches and bookings</source>
+        <target>Logi hinnaotsingud ja broneeringud</target>
+      </trans-unit>
+      <trans-unit id="3b51fc574d448f4a96a434b253da986c">
+        <source>In Advanced Parameters → Logs. Errors are always logged.</source>
+        <target>Jaotises Täiendavad parameetrid → Logid. Vead logitakse alati.</target>
+      </trans-unit>
+      <trans-unit id="909d1f548546645b04219f2805f28371">
+        <source>Cron address</source>
+        <target>Croni aadress</target>
+      </trans-unit>
+      <trans-unit id="777b607083c76e0a8d338c0e2102e9e1">
+        <source>Bookings’ statuses update hourly while the back office is in use. To update them without it, have your hosting call this address hourly:</source>
+        <target>Broneeringute olekud uuenevad iga tund, kui halduspaneeli kasutatakse. Et need uueneksid ka ilma selleta, lase oma majutusel seda aadressi iga tund avada:</target>
+      </trans-unit>
+      <trans-unit id="ce21019fd4744397ff182ba0fdbdf724">
+        <source>Sync networks</source>
+        <target>Sünkrooni võrgud</target>
+      </trans-unit>
+      <trans-unit id="914419aa32f04011357d3b604a86d7eb">
+        <source>Carrier</source>
+        <target>Vedaja</target>
+      </trans-unit>
+      <trans-unit id="8eea62084ca7e541d918e823422bd82e">
+        <source>Result</source>
+        <target>Tulemus</target>
+      </trans-unit>
+      <trans-unit id="9a7e58ee13cb727cb7c4acc68f4cafe5">
+        <source>Settings saved.</source>
+        <target>Seaded salvestatud.</target>
+      </trans-unit>
+      <trans-unit id="fd5d38f7dfea9f0054fac3e989b3d334">
+        <source>The key belongs to no company in Logillo.</source>
+        <target>See võti ei kuulu Logillos ühelegi ettevõttele.</target>
+      </trans-unit>
+      <trans-unit id="ef4447aa41424966aa7858c2d41c8edd">
+        <source>Connected to Logillo as %company%.</source>
+        <target>Ühendatud Logilloga kui %company%.</target>
+      </trans-unit>
+      <trans-unit id="77ef0dc59ddd128b23afa65361adabfc">
+        <source>Logillo did not accept the key: %reason%</source>
+        <target>Logillo ei aktsepteerinud võtit: %reason%</target>
+      </trans-unit>
+      <trans-unit id="8a5dce038bedf0a1e660756147b10ef3">
+        <source>Paste the API key first.</source>
+        <target>Kleebi esmalt API-võti.</target>
+      </trans-unit>
+      <trans-unit id="55a021f8983736a5da01157a6d552571">
+        <source>Connected to %company% in %region%.</source>
+        <target>Ühendatud: %company%, piirkond %region%.</target>
+      </trans-unit>
+      <trans-unit id="5e9c24f1b8003902dc686db6d98b073f">
+        <source>This key isn't accepted in %region%. Check the region and the key.</source>
+        <target>Piirkond %region% seda võtit ei aktsepteeri. Kontrolli piirkonda ja võtit.</target>
+      </trans-unit>
+      <trans-unit id="edefd6235d7436adc89c0a48700d600b">
+        <source>Logillo could not be reached: %reason%</source>
+        <target>Logilloga ei saanud ühendust: %reason%</target>
+      </trans-unit>
+      <trans-unit id="468d8dcff8c781a222f67985de2822d3">
+        <source>Europe (EU North)</source>
+        <target>Euroopa (EU North)</target>
+      </trans-unit>
+      <trans-unit id="140821a21f58f166cf3697c1844c6f28">
+        <source>Development (Logillo testing)</source>
+        <target>Arendus (Logillo testimine)</target>
+      </trans-unit>
+      <trans-unit id="904550d4e4998e82b6fca47c19f1b522">
+        <source>%network% parcel terminal</source>
+        <target>%network% pakiautomaat</target>
+      </trans-unit>
+      <trans-unit id="aeb6b66f5f6af071e85a793b82a3655c">
+        <source>Courier, economy</source>
+        <target>Kuller, ökonoomne</target>
+      </trans-unit>
+      <trans-unit id="488e3565942e336b966d51c5b712d5f3">
+        <source>Courier, standard</source>
+        <target>Kuller, standard</target>
+      </trans-unit>
+      <trans-unit id="9f648b2e8d7e6c0d62e1b17803d10c22">
+        <source>Courier, express</source>
+        <target>Kuller, ekspress</target>
+      </trans-unit>
+      <trans-unit id="5055d1a4444c630d6839f48ab48aef91">
+        <source>Courier</source>
+        <target>Kuller</target>
+      </trans-unit>
+      <trans-unit id="506d046fa22b088e11aa4ad52ca18699">
+        <source>Adding the courier — %done% of %all%…</source>
+        <target>Lisan kullerit — %done% / %all%…</target>
+      </trans-unit>
+      <trans-unit id="f456173a34bf84424c092e3131edc182">
+        <source>Checking %network% in %country% — %done% of %all%…</source>
+        <target>Kontrollin võrku %network% riigis %country% — %done% / %all%…</target>
+      </trans-unit>
+      <trans-unit id="c89d4f3c787d8deb4d4daab881f99db2">
+        <source>Last synced %date%.</source>
+        <target>Viimati sünkroonitud %date%.</target>
+      </trans-unit>
+      <trans-unit id="fcc603a350bb5584333890bb288de2af">
+        <source>Not synced yet.</source>
+        <target>Pole veel sünkroonitud.</target>
+      </trans-unit>
+      <trans-unit id="cb3ad8edb9f4e3557fbd3e5c2b7ccb6e">
+        <source>Added, switched off — check its markup under Courier prices and switch it on in Shipping → Carriers.</source>
+        <target>Lisatud, välja lülitatud — kontrolli juurdehindlust jaotises Kulleri hinnad ja lülita see sisse jaotises Saatmine → Kullerid.</target>
+      </trans-unit>
+      <trans-unit id="ee6e5f03d054f42b0944387c82d73cd6">
+        <source>Added, switched off — set its price and switch it on in Shipping → Carriers.</source>
+        <target>Lisatud, välja lülitatud — määra selle hind ja lülita see sisse jaotises Saatmine → Kullerid.</target>
+      </trans-unit>
+      <trans-unit id="e082575288d72db2bdc6ec78f736d6fa">
+        <source>The shop has the courier already.</source>
+        <target>Poes on kuller juba olemas.</target>
+      </trans-unit>
+      <trans-unit id="3817feb3db91384dd17854776f63815e">
+        <source>The shop has a carrier for it already.</source>
+        <target>Poes on selle jaoks vedaja juba olemas.</target>
+      </trans-unit>
+      <trans-unit id="46f9cb0f54b21ff8ca13e28bdb7506ac">
+        <source>Your Logillo contract does not deliver to it. Ask Logillo to add it.</source>
+        <target>Sinu Logillo leping sinna ei toimeta. Palu Logillol see lisada.</target>
+      </trans-unit>
+      <trans-unit id="d10e3220aa1954e4114f766915179554">
+        <source>Logillo did not answer. Sync again later.</source>
+        <target>Logillo ei vastanud. Sünkrooni hiljem uuesti.</target>
+      </trans-unit>
+      <trans-unit id="cdb83bdcaa388685bc1a78f35637323b">
+        <source>Logillo: %status%.</source>
+        <target>Logillo: %status%.</target>
+      </trans-unit>
+      <trans-unit id="0ca05e266c83e8b31a53c2ec3a1d06d3">
+        <source>Waiting for the carrier</source>
+        <target>Ootame vedaja vastust</target>
+      </trans-unit>
+      <trans-unit id="5fa95979276eb8a019ca5fe1f2ec3419">
+        <source>Sent to the carrier</source>
+        <target>Vedajale saadetud</target>
+      </trans-unit>
+      <trans-unit id="9c91723ff20c5428420ab73e656f7541">
+        <source>Confirmed by the carrier</source>
+        <target>Vedaja kinnitas</target>
+      </trans-unit>
+      <trans-unit id="df2e2782afc9cb90356e541326a7acca">
+        <source>Pickup scheduled</source>
+        <target>Pealekorje planeeritud</target>
+      </trans-unit>
+      <trans-unit id="8692402328ea3aee47f4c9a71ddcfde3">
+        <source>Picked up</source>
+        <target>Peale võetud</target>
+      </trans-unit>
+      <trans-unit id="7ec4f8b296984ffe6ea829b7e1743577">
+        <source>In transit</source>
+        <target>Teel</target>
+      </trans-unit>
+      <trans-unit id="300fef4bf740692f50ea2f93a35e7082">
+        <source>Out for delivery</source>
+        <target>Kohaletoimetamisel</target>
+      </trans-unit>
+      <trans-unit id="5336bebf821f868944fe21a3c9df9d5c">
+        <source>Ready for pickup</source>
+        <target>Valmis kättesaamiseks</target>
+      </trans-unit>
+      <trans-unit id="67edd3b99247c9eb5884a02802a20fa7">
+        <source>Delivered</source>
+        <target>Kohale toimetatud</target>
+      </trans-unit>
+      <trans-unit id="fdfac28b5ad628f25649d9c2eb4fc62e">
+        <source>Returned</source>
+        <target>Tagastatud</target>
+      </trans-unit>
+      <trans-unit id="a149e85a44aeec9140e92733d9ed694e">
+        <source>Cancelled</source>
+        <target>Tühistatud</target>
+      </trans-unit>
+      <trans-unit id="207f8a44cc4f827e82a60e1049bf65fc">
+        <source>Refused by the carrier</source>
+        <target>Vedaja keeldus</target>
+      </trans-unit>
+      <trans-unit id="aba181ce9edaa035de082b8e3db7b03c">
+        <source>The update could not be read. Try again later.</source>
+        <target>Uuendust ei õnnestunud lugeda. Proovi hiljem uuesti.</target>
+      </trans-unit>
+      <trans-unit id="b251477e64a465181f642eefd2d6a72d">
+        <source>Logillo Shipping %version% is the newest version.</source>
+        <target>Logillo Shipping %version% on uusim versioon.</target>
+      </trans-unit>
+      <trans-unit id="7dc0b0a1c284924b071ae67d3926b8ff">
+        <source>Updating failed: %reason%</source>
+        <target>Uuendamine ebaõnnestus: %reason%</target>
+      </trans-unit>
+      <trans-unit id="51d9b7db00546285db68f40e2bb6caf9">
+        <source>Logillo Shipping %version% is installed.</source>
+        <target>Logillo Shipping %version% on paigaldatud.</target>
+      </trans-unit>
+      <trans-unit id="9319c69bd6ee407a3a46fd0e4fce0b05">
+        <source>Book with Logillo</source>
+        <target>Broneeri Logillos</target>
+      </trans-unit>
+      <trans-unit id="7c0cba54d6929c2d3c751291d9e6f088">
+        <source>Logillo booking failed: %reason%</source>
+        <target>Logillo broneering ebaõnnestus: %reason%</target>
+      </trans-unit>
+      <trans-unit id="c2c5d2942cf5cade61a0a48321264c2e">
+        <source>Logillo answered without a booking.</source>
+        <target>Logillo vastas ilma broneeringuta.</target>
+      </trans-unit>
+      <trans-unit id="59667181ce935f37a7d83261117e2827">
+        <source>Booked with Logillo: %number%, collection on %date%.</source>
+        <target>Broneeritud Logillos: %number%, pealekorje %date%.</target>
+      </trans-unit>
+      <trans-unit id="731f68ac69cacbdf65d6aa387617e621">
+        <source>Carrier number %number%.</source>
+        <target>Vedaja number %number%.</target>
+      </trans-unit>
+      <trans-unit id="f144ebcf82fa022db0547b71fa97bbce">
+        <source>Courier pickup not ordered: %reason%</source>
+        <target>Kullerit pealekorjeks ei tellitud: %reason%</target>
+      </trans-unit>
+      <trans-unit id="49590224848df34ff1da00183568806a">
+        <source>The order names no parcel terminal.</source>
+        <target>Tellimusel pole pakiautomaati.</target>
+      </trans-unit>
+      <trans-unit id="5b61c0fd2172a99fda3b49a1e74cb863">
+        <source>The order has no delivery address with a country and postcode, or nothing in it ships.</source>
+        <target>Tellimusel pole riigi ja postiindeksiga tarneaadressi või pole selles midagi saata.</target>
+      </trans-unit>
+      <trans-unit id="030b1af2ed9f6e537ee6d4f9b71f1f61">
+        <source>Logillo has no service delivering this order to its parcel terminal. Book it in the Logillo portal, or ask the customer for another terminal.</source>
+        <target>Logillol pole teenust, mis toimetaks selle tellimuse valitud pakiautomaati. Broneeri see Logillo portaalis või palu kliendil valida teine pakiautomaat.</target>
+      </trans-unit>
+      <trans-unit id="a7867edc416017f5a074a0b877596eaa">
+        <source>No carrier priced this order's parcel. Check the products' weights and sizes and the delivery address.</source>
+        <target>Ükski vedaja ei andnud selle tellimuse pakile hinda. Kontrolli toodete kaalu ja mõõte ning tarneaadressi.</target>
+      </trans-unit>
+      <trans-unit id="4dcec8c3096f8f703774d4adddb5f5d4">
+        <source>Logillo priced the order again for collection on %date%: %price%.</source>
+        <target>Logillo hindas tellimuse uuesti pealekorjeks %date%: %price%.</target>
+      </trans-unit>
+      <trans-unit id="162272713b3bb32ebf9bbfaea3655793">
+        <source>Booked with Logillo: %orders%</source>
+        <target>Broneeritud Logillos: %orders%</target>
+      </trans-unit>
+      <trans-unit id="0936fd75d665eaf77014dd071be72830">
+        <source>Not booked: %orders%</source>
+        <target>Broneerimata: %orders%</target>
+      </trans-unit>
+      <trans-unit id="7e29892b86847fdd33824dd6e4ce6897">
+        <source>Logillo Shipping was updated to %version%.</source>
+        <target>Logillo Shipping uuendati versioonile %version%.</target>
+      </trans-unit>
+      <trans-unit id="07d61e04fcff78792a869c2a3c9d966a">
+        <source>Connect Logillo first:</source>
+        <target>Ühenda esmalt Logillo:</target>
+      </trans-unit>
+      <trans-unit id="6abb2ef818731b0aa322d591736aa8fa">
+        <source>Logillo Shipping settings</source>
+        <target>Logillo Shippingu seaded</target>
+      </trans-unit>
+      <trans-unit id="f8938bf06281797f7f1f3ee7f3369827">
+        <source>Carrier number: %number%</source>
+        <target>Vedaja number: %number%</target>
+      </trans-unit>
+      <trans-unit id="ce1a2c2cd62a43adf1818c70c54019a5">
+        <source>Collection: %date%</source>
+        <target>Pealekorje: %date%</target>
+      </trans-unit>
+      <trans-unit id="df441025d48c32ce5d08dc7462772e61">
+        <source>Courier pickup not ordered:</source>
+        <target>Kullerit pealekorjeks ei tellitud:</target>
+      </trans-unit>
+      <trans-unit id="fbe66516c41bb2ea8e0856faa03d432d">
+        <source>Parcel terminal:</source>
+        <target>Pakiautomaat:</target>
+      </trans-unit>
+      <trans-unit id="77a1e44d64b8090574710c1908b4ce89">
+        <source>Download label</source>
+        <target>Laadi silt alla</target>
+      </trans-unit>
+      <trans-unit id="270097ae78dcf5550472a7b90d704aa7">
+        <source>Refresh status</source>
+        <target>Värskenda olekut</target>
+      </trans-unit>
+      <trans-unit id="491fbe7d33553443741907d882c76e19">
+        <source>Carrier's tracking page</source>
+        <target>Vedaja jälgimisleht</target>
+      </trans-unit>
+      <trans-unit id="bfb24b96b093104d599c62982144299f">
+        <source>Logillo's price: %price%</source>
+        <target>Logillo hind: %price%</target>
+      </trans-unit>
+      <trans-unit id="9fe999e8046148badc109ea120d20e3c">
+        <source>Booking prices it.</source>
+        <target>Hind leitakse broneerimisel.</target>
+      </trans-unit>
+      <trans-unit id="25292beca65456a39a2de9414f5834a5">
+        <source>This order did not choose Logillo at checkout. Booking prices it now and takes the cheapest service.</source>
+        <target>Selle tellimuse puhul ei valitud kassas Logillot. Broneerimine leiab hinna nüüd ja valib odavaima teenuse.</target>
+      </trans-unit>
+      <trans-unit id="settings-key">
+        <source>Enter the Logillo API key in the settings of the Logillo Shipping module.</source>
+        <target>Sisesta Logillo API-võti mooduli Logillo Shipping seadetes.</target>
+      </trans-unit>
+      <trans-unit id="settings-connect">
+        <source>Connect Logillo first in the settings of the Logillo Shipping module.</source>
+        <target>Ühenda esmalt Logillo mooduli Logillo Shipping seadetes.</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
