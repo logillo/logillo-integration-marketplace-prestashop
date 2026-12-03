@@ -11,7 +11,7 @@ $texts = [];
 $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($module, FilesystemIterator::SKIP_DOTS));
 foreach ($files as $file) {
     $path = (string) $file;
-    if (false !== strpos($path, '/lib/') || false !== strpos($path, '/translations/')) {
+    if (false !== strpos($path, '/vendor/') || false !== strpos($path, '/translations/')) {
         continue;
     }
     $code = (string) file_get_contents($path);

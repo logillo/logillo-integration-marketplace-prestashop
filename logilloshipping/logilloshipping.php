@@ -21,7 +21,8 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
-require_once __DIR__ . '/autoload.php';
+// The module's classes (src/) and the shared Logillo library (vendor/), by Composer's autoloader.
+require_once __DIR__ . '/vendor/autoload.php';
 
 class LogilloShipping extends CarrierModule
 {

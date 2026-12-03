@@ -8,3 +8,6 @@ logilloshipping/config_*.xml
 # OS and editor cruft
 .DS_Store
 .idea/
+
+# Composer installs these; the lock file pins them
+logilloshipping/vendor/

@@ -1,0 +1,23 @@
+{
+    "name": "logillo/prestashop-shipping",
+    "description": "Logillo Shipping for PrestaShop.",
+    "type": "prestashop-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=7.4",
+        "logillo/marketplace-core": "^0.1"
+    },
+    "repositories": [
+        { "type": "vcs", "url": "https://github.com/logillo/logillo-library-php-marketplace" }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Logillo\\PrestaShop\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "prepend-autoloader": false,
+        "platform": { "php": "7.4" }
+    }
+}

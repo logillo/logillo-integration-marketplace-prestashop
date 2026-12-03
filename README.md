@@ -12,8 +12,17 @@ Logillo runs nothing for it. It follows the rules every marketplace plugin
 follows, in `logillo-specs`: `specs/integrations/marketplace/plugins.adoc`.
 What does not depend on PrestaShop — the API client, parcels, collection
 dates, the quotes offered, terminal lists and checks, the sync's plan, update
-files — is the shared library `logillo-library-php-marketplace`, copied into
-`logilloshipping/lib/` by `make lib` (never edited there).
+files — is the shared library `logillo-library-php-marketplace`: the Composer
+package `logillo/marketplace-core`, required in `logilloshipping/composer.json`
+(`^0.1`) and pinned in `logilloshipping/composer.lock`. The zip carries it in
+`logilloshipping/vendor/`, with Composer's autoloader, which also loads the
+module's own `src/` (PrestaShop loads it before routing the module's
+back-office controller).
+
+To take a new library release: `cd logilloshipping && composer update
+logillo/marketplace-core`, run the checks on both test shops, commit the lock
+file, release the module. Dependabot (`.github/dependabot.yml`) opens a pull
+request for it when the library is released.
 
 ## In PrestaShop
 
@@ -108,7 +117,7 @@ files — is the shared library `logillo-library-php-marketplace`, copied into
 ## Build
 
 ```sh
-make lib    # copy the shared library and its mock API in
+make deps   # composer install --no-dev into logilloshipping/vendor
 make zip    # dist/logilloshipping-<version>.zip
 ```
 
@@ -135,7 +144,8 @@ make test   # release facts; the shared core's tests are the library's
 make lint
 ```
 
-Test shops, against the library's mock API (`dev/mock-api.php`, run inside
+Test shops, against the library's mock API (its `dev/mock-api.php`, from the
+library's checkout next to this one, run inside
 the shop container with `php -S 0.0.0.0:9099 /tmp/mock-api.php`; never book
 on Logillo from a test):
 

@@ -14,20 +14,20 @@ in `README.md`.
   `translations/<locale>/`), module upgrades: https://devdocs.prestashop-project.org/9/
 - **logillo-library-php-marketplace** — the shared core (API client,
   parcels, schedule, rate book, terminal lists and checks, sync plan, update
-  files, mock API), copied in by `make lib`.
+  files, mock API): the Composer package `logillo/marketplace-core`.
 - **logillo-service-api** — the public API the module calls; specs in
   `logillo-specs` (`specs/domains/shipments/api/`).
 
 ## Notes
 
-- PrestaShop 8.1+ and 9.x only, PHP 7.4 syntax. No Composer packages:
-  `autoload.php` maps `Logillo\PrestaShop\` to `src/` and
-  `Logillo\Marketplace\` to `lib/`; `vendor/autoload.php` only loads it, for
-  PrestaShop's routing of the bulk-booking controller.
-- Never edit `logilloshipping/lib/` or `dev/mock-api.php`: change the library
-  and run `make lib`. A rule that does not depend on PrestaShop belongs in the
-  library, once, for both plugins.
-- Every PHP file starts with the `_PS_VERSION_` guard.
+- PrestaShop 8.1+ and 9.x only, PHP 7.4 syntax. Composer
+  (`logilloshipping/composer.json`, lock committed, `vendor/` built by `make
+  deps` and shipped in the zip) loads `Logillo\PrestaShop\` from `src/` and the
+  shared library `logillo/marketplace-core`.
+- A rule that does not depend on PrestaShop belongs in the library, once, for
+  both plugins: change and release it there, then `composer update
+  logillo/marketplace-core` here.
+- Every PHP file of the module's own starts with the `_PS_VERSION_` guard.
 - One price per carrier: the courier is one carrier per speed or one at the
   cheapest; a carrier is known by its reference (`id_reference`), which a
   back office edit keeps while the id changes.
