@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Under the hood: the shared Logillo plugin library now comes in as a Composer package, the same as in the WooCommerce plugin. Nothing changes in how the module works.
+
 ## 0.1.0
 
 - Logillo's courier at checkout at its live price with your markup (one carrier per speed, or the cheapest), or at the carrier's own price.
