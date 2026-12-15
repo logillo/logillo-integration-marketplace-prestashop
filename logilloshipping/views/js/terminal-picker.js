@@ -68,14 +68,27 @@
     box.insertBefore(list, note);
     box.insertBefore(wrap, list);
 
+    // Terminals in a town the search names come first: "Tallinn" lists
+    // Tallinn's before those on a Tallinna street elsewhere.
     function matches() {
       var words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
-      return (state.points || []).filter(function (point) {
+      var found = (state.points || []).filter(function (point) {
         var text = describe(point).toLowerCase();
         return words.every(function (word) {
           return text.indexOf(word) !== -1;
         });
       });
+      var inTown = found.filter(function (point) {
+        var city = String(point.city || '').toLowerCase();
+        return words.some(function (word) {
+          return city.indexOf(word) === 0;
+        });
+      });
+      return inTown.concat(
+        found.filter(function (point) {
+          return inTown.indexOf(point) === -1;
+        })
+      );
     }
 
     function render() {
@@ -125,8 +138,7 @@
           pick(point);
         });
         option.addEventListener('mouseenter', function () {
-          state.active = index;
-          render();
+          highlight(index);
         });
         group.appendChild(option);
       });
@@ -142,6 +154,21 @@
       if (found.length > shown.length) {
         note.textContent = String(labels.more || '').replace('%count%', found.length - shown.length);
         note.style.display = 'block';
+      }
+    }
+
+    // Hovering moves only the highlight: rebuilding the list under the
+    // pointer would make the press land on the list, not on the option.
+    function highlight(index) {
+      var old = document.getElementById(id + '-' + state.active);
+      if (old) {
+        old.style.background = '';
+      }
+      state.active = index;
+      var option = document.getElementById(id + '-' + index);
+      if (option) {
+        option.style.background = mix(12);
+        input.setAttribute('aria-activedescendant', option.id);
       }
     }
 
@@ -185,6 +212,11 @@
       render();
     }
 
+    // A press anywhere in the list (a town heading, the scrollbar) keeps the
+    // box focused, so the list stays open.
+    list.addEventListener('mousedown', function (event) {
+      event.preventDefault();
+    });
     input.addEventListener('focus', show);
     input.addEventListener('click', show);
     input.addEventListener('blur', close);

@@ -47,7 +47,7 @@ class LogilloShipping extends CarrierModule
     {
         $this->name = 'logilloshipping';
         $this->tab = 'shipping_logistics';
-        $this->version = '0.2.0';
+        $this->version = '0.2.1';
         $this->author = 'Logillo';
         $this->need_instance = 0;
         $this->bootstrap = true;

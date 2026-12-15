@@ -161,6 +161,8 @@ final class Updater
         Logillo::installTab($module);
         self::save(['pending' => '', 'updated' => $module->version, 'updated_at' => time()]);
         \Tools::clearAllCache();
+        // The theme's combined scripts and styles hold the old checkout script.
+        \Media::clearCache();
     }
 
     /**

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+- Picking a parcel terminal with the mouse works: the click used to close the list and keep the old pick.
+- A search for a town lists that town's terminals first, before terminals on a street named after it elsewhere.
+- An update clears the theme's combined scripts, so the checkout runs the updated script at once.
+
 ## 0.2.0
 
 - The settings page follows the setup: a checklist on top shows what is done and what is left, and each step opens after the one before — the connection, then the collection address, then the carriers.
