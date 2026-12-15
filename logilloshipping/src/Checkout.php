@@ -62,7 +62,13 @@ final class Checkout
 
             return $module->fetch('module:logilloshipping/views/templates/hook/courier_extra.tpl');
         }
+        $phone_needed = !self::hasPhone(new \Address((int) $cart->id_address_delivery));
         $smarty->assign([
+            'logillo_phone_needed' => $phone_needed,
+            // The step reloads the page after it refuses: what was typed and why
+            // it was refused are kept on the cart.
+            'logillo_phone' => $phone_needed && isset($data['phone']) ? (string) $data['phone'] : '',
+            'logillo_phone_error' => $phone_needed && isset($data['phone_error']) ? (string) $data['phone_error'] : '',
             'logillo_carrier' => $id_carrier,
             'logillo_point' => isset($data['point']) ? (string) $data['point'] : '',
             'logillo_point_text' => isset($data['point_text']) ? (string) $data['point_text'] : '',
@@ -172,7 +178,9 @@ final class Checkout
 
     /**
      * The delivery step goes on only with a terminal Logillo delivers to, and
-     * with a phone number on the delivery address for the terminal's code.
+     * with a phone number for the terminal's code: when the delivery address
+     * has none, the one typed under the picker is required and is saved onto
+     * the address.
      */
     public static function validateStep(array $params)
     {
@@ -181,19 +189,82 @@ final class Checkout
         }
         $context = \Context::getContext();
         $cart = $context->cart;
-        $record = $cart ? Carriers::record((int) $cart->id_carrier ?: self::chosenCarrier($cart)) : null;
+        $id_carrier = $cart ? ((int) $cart->id_carrier ?: self::chosenCarrier($cart)) : 0;
+        $record = $cart ? Carriers::record($id_carrier) : null;
         if (!$record || Carriers::TERMINAL !== $record['kind']) {
             return;
         }
+        $phone_problem = self::savePhone($cart, $id_carrier);
+        CartData::merge($cart->id, $record['id_reference'], ['phone' => '' === $phone_problem ? '' : self::typedPhone($id_carrier), 'phone_error' => $phone_problem]);
         $problem = self::problem($cart, $record);
-        $address = new \Address((int) $cart->id_address_delivery);
-        if ('' === $problem && '' === trim($address->phone . $address->phone_mobile)) {
-            $problem = Logillo::translator()->trans('A phone number is needed for delivery to a parcel terminal: the terminal sends its code to it. Add one to your delivery address.', [], 'Modules.Logilloshipping.Shop');
+        if ('' === $problem) {
+            $problem = $phone_problem;
         }
         if ('' !== $problem) {
             $params['completed'] = false;
             $context->controller->errors[] = $problem;
         }
+    }
+
+    private static function hasPhone(\Address $address)
+    {
+        return '' !== trim($address->phone . $address->phone_mobile);
+    }
+
+    /** The phone typed under a carrier's terminal picker. */
+    private static function typedPhone($id_carrier)
+    {
+        $typed = \Tools::getValue('logillo_phone');
+
+        return is_array($typed) && isset($typed[$id_carrier]) ? trim((string) $typed[$id_carrier]) : '';
+    }
+
+    /** Why a phone typed under the picker is not taken; '' when it is. */
+    private static function phoneProblem($phone)
+    {
+        $t = Logillo::translator();
+        if ('' === $phone) {
+            return $t->trans('Enter a phone number: the parcel terminal sends its code to it.', [], 'Modules.Logilloshipping.Shop');
+        }
+        if (!\Validate::isPhoneNumber($phone) || strlen($phone) > 32) {
+            return $t->trans('Enter a valid phone number, such as +372 5555 5555.', [], 'Modules.Logilloshipping.Shop');
+        }
+
+        return '';
+    }
+
+    /**
+     * Puts the phone typed under the picker onto the delivery address when it
+     * has none; '' when the address has a phone now, else what the customer
+     * is told. An address an earlier order used is kept for that order, as
+     * PrestaShop does when a customer edits one: the cart gets a copy.
+     */
+    private static function savePhone(\Cart $cart, $id_carrier)
+    {
+        $address = new \Address((int) $cart->id_address_delivery);
+        if (self::hasPhone($address)) {
+            return '';
+        }
+        $phone = self::typedPhone($id_carrier);
+        $problem = self::phoneProblem($phone);
+        if ('' !== $problem) {
+            return $problem;
+        }
+        if ($address->isUsed()) {
+            $copy = $address->duplicateObject();
+            if (!$copy) {
+                return Logillo::translator()->trans('Your phone number could not be saved. Try again.', [], 'Modules.Logilloshipping.Shop');
+            }
+            $copy->phone = $phone;
+            $copy->update();
+            $cart->updateAddressId((int) $address->id, (int) $copy->id);
+            $address->delete();
+        } else {
+            $address->phone = $phone;
+            $address->update();
+        }
+
+        return '';
     }
 
     /** The terminal and the order's Logillo delivery, on the order confirmation and the customer's order page. */

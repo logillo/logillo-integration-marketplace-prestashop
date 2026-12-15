@@ -42,9 +42,25 @@
         <source>This parcel terminal cannot take your order. Choose another one.</source>
         <target>See pakiautomaat ei saa sinu tellimust vastu võtta. Vali mõni teine.</target>
       </trans-unit>
-      <trans-unit id="7e8f6003dda0bebc97737483bab0f352">
-        <source>A phone number is needed for delivery to a parcel terminal: the terminal sends its code to it. Add one to your delivery address.</source>
-        <target>Pakiautomaati tarnimiseks on vaja telefoninumbrit: automaat saadab sellele koodi. Lisa see oma tarneaadressile.</target>
+      <trans-unit id="bcc254b55c4a1babdf1dcb82c207506b">
+        <source>Phone</source>
+        <target>Telefon</target>
+      </trans-unit>
+      <trans-unit id="d4f85a16f2979507198aaca1d4dd1b91">
+        <source>The parcel terminal sends its code to this number.</source>
+        <target>Pakiautomaat saadab koodi sellele numbrile.</target>
+      </trans-unit>
+      <trans-unit id="5c141e4bb04e73aa490cdae3d36d3b1b">
+        <source>Enter a phone number: the parcel terminal sends its code to it.</source>
+        <target>Sisesta telefoninumber: pakiautomaat saadab sellele koodi.</target>
+      </trans-unit>
+      <trans-unit id="0b392826857bfd31348de844a398d1d1">
+        <source>Enter a valid phone number, such as +372 5555 5555.</source>
+        <target>Sisesta kehtiv telefoninumber, näiteks +372 5555 5555.</target>
+      </trans-unit>
+      <trans-unit id="e20f0baafdce5f8c29e3735b7267269d">
+        <source>Your phone number could not be saved. Try again.</source>
+        <target>Telefoninumbrit ei õnnestunud salvestada. Proovi uuesti.</target>
       </trans-unit>
       <trans-unit id="26a90c5cbf46d84ca9d5163784fe8ec6">
         <source>delivery by %date%</source>

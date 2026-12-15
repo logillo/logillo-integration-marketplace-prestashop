@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- A parcel terminal needs the customer's phone: when the delivery address has none, a required phone field shows right under the terminal picker, so the customer no longer goes back to the address step. The phone is saved onto the delivery address; an address an earlier order used stays as it was for that order.
+
 ## 0.2.1
 
 - Picking a parcel terminal with the mouse works: the click used to close the list and keep the old pick.
