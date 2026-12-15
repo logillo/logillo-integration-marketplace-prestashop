@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- The settings page follows the setup: a checklist on top shows what is done and what is left, and each step opens after the one before — the connection, then the collection address, then the carriers.
+- The collection address must be complete (company, contact person, phone, street, postcode, city, country); the country is chosen from a list. Logillo is offered at checkout and orders book only once it is.
+- Sync networks runs by itself once the key and the collection address are both in, and can run only then. A check Logillo refuses shows Logillo's reason instead of "did not answer".
+- Saving checks every value: one that is not valid — a phone, an email, a time, a number, a postcode — is not saved, and the field says why.
+- The saved API key is never shown again.
+
 ## 0.1.1
 
 - Under the hood: the shared Logillo plugin library now comes in as a Composer package, the same as in the WooCommerce plugin. Nothing changes in how the module works.

@@ -9,8 +9,10 @@
     {if $logillo.updated}
       <p class="text-muted small">{l s='Logillo Shipping was updated to %version%.' sprintf=['%version%' => $logillo.updated] d='Modules.Logilloshipping.Admin'}</p>
     {/if}
-    {if !$logillo.connected}
-      <p>{l s='Connect Logillo first:' d='Modules.Logilloshipping.Admin'} <a href="{$logillo.settings|escape:'html':'UTF-8'}">{l s='Logillo Shipping settings' d='Modules.Logilloshipping.Admin'}</a></p>
+    {if $logillo.todo && !($logillo.row && $logillo.row.booking_id)}
+      <p>{l s='Finish setting up Logillo Shipping to book orders:' d='Modules.Logilloshipping.Admin'}</p>
+      <ul>{foreach $logillo.todo as $step}<li>{$step|escape:'html':'UTF-8'}</li>{/foreach}</ul>
+      <a class="btn btn-outline-secondary btn-sm" href="{$logillo.settings|escape:'html':'UTF-8'}">{l s='Logillo Shipping settings' d='Modules.Logilloshipping.Admin'}</a>
     {elseif $logillo.row && $logillo.row.booking_id}
       <p><strong>{$logillo.row.booking_number|escape:'html':'UTF-8'}</strong>{if $logillo.status} — {$logillo.status|escape:'html':'UTF-8'}{/if}</p>
       {if $logillo.row.carrier_reference}<p>{l s='Carrier number: %number%' sprintf=['%number%' => $logillo.row.carrier_reference] d='Modules.Logilloshipping.Admin'}</p>{/if}

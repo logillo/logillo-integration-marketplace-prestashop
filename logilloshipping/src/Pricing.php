@@ -25,7 +25,8 @@ final class Pricing
     /** @return float|false */
     public static function cost($cart, $id_carrier, $shipping_cost, array $products)
     {
-        if (!$cart instanceof \Cart || !Settings::connected()) {
+        // Nothing at checkout until the shop is connected with a complete collection address.
+        if (!$cart instanceof \Cart || !Setup::ready()) {
             return false;
         }
         $record = Carriers::record($id_carrier);

@@ -25,7 +25,7 @@ final class Checkout
         if (!$controller instanceof \OrderController) {
             return;
         }
-        $controller->registerJavascript('logillo-picker', 'modules/' . $module->name . '/views/js/terminal-picker.js', ['position' => 'bottom', 'priority' => 200]);
+        $controller->registerJavascript('logillo-picker', 'modules/' . $module->name . '/views/js/terminal-picker.js', ['position' => 'bottom', 'priority' => 200, 'version' => $module->version]);
         $t = Logillo::translator();
         \Media::addJsDef([
             'logilloShipping' => [

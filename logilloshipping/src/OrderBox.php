@@ -31,7 +31,7 @@ final class OrderBox
         };
         \Context::getContext()->smarty->assign([
             'logillo' => [
-                'connected' => Settings::connected(),
+                'todo' => Setup::todo(),
                 'row' => $row,
                 'ours' => $row && $row['id_reference'],
                 'price' => $price,

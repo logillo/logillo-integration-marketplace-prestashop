@@ -51,9 +51,11 @@ request for it when the library is released.
   first terminal, never from the price cache). Each is added switched off,
   for every customer group, in the zones of its countries, with one weight
   range priced at the default parcel terminal price. Carriers the shop has
-  are never changed. The page drives it one check per request; it runs by
-  itself once after a key of another company is saved, and again when the
-  shop's offer changes. State: configuration `LOGILLO_NETWORK_SYNC`.
+  are never changed. The page drives it one check per request; it can run
+  only once the setup's first two steps are done, runs by itself when they
+  are (and when a key of another company is saved), and again when the
+  shop's offer changes. A check Logillo refuses shows Logillo's reason.
+  State: configuration `LOGILLO_NETWORK_SYNC`.
 * **Terminals at checkout** (`Checkout.php`, `views/js/terminal-picker.js`,
   `controllers/front/ajax.php`). Under a chosen terminal carrier
   (`displayCarrierExtraContent`), one box to search and pick, grouped by
@@ -79,12 +81,29 @@ request for it when the library is released.
   tracking number; the order moves to Shipped once the carrier has the
   parcel and to Delivered when delivered (both switchable); the shipped
   email's link is the carrier's tracking page.
-* **Settings** (Modules → Logillo Shipping → Configure, `SettingsForm.php`):
-  Connection (key, region, Test connection), Courier prices, Carriers
-  (default parcel terminal price, Sync networks), Collection, Parcels, Orders
-  and updates (statuses, automatic updates, log, cron address). One JSON
-  value in configuration `LOGILLO_SETTINGS`; blank address fields take the
-  shop's own (Shop Parameters → Contact → Stores).
+* **Settings** (Modules → Logillo Shipping → Configure, `SettingsForm.php`,
+  `Setup.php`, `SettingsCheck.php`), laid out as the shop sets up:
+  * a **Setup** checklist on top: connected (company, region); collection
+    address complete, or which fields are missing (each a link to its
+    field); carriers added and how many are switched on, linking to
+    Shipping → Carriers;
+  * **Connection** (key, region, Test connection). The key is never shown
+    again: a saved key stays until another is pasted. Until Logillo accepts
+    a key, the page shows nothing else;
+  * then **Collection** (country first, then the address; company, contact,
+    phone, street, postcode, city and country required — the library's
+    `SettingsRules::REQUIRED`; days to prepare, cut-off, courier pickup and
+    its window), **Carriers** (default parcel terminal price, Sync networks:
+    disabled until the address is complete), **Courier prices**, **Parcels**,
+    **Orders and updates** (statuses, automatic updates, log, cron address).
+  Saving checks every value (the library's `SettingsRules`, the postcode by
+  PrestaShop's format for the country): one that fails is not saved, the
+  page lists it and marks the field with why, and keeps what was typed. A
+  changed key is checked with Logillo at once. Until connected with a
+  complete address the module prices nothing at checkout and the order box
+  says what is missing instead of offering to book. One JSON value in
+  configuration `LOGILLO_SETTINGS`; blank address fields take the shop's own
+  (Shop Parameters → Contact → Stores).
 * **Back office actions** run under the hidden tab `AdminLogilloShipping`
   (`controllers/admin/AdminLogilloShippingController.php`).
 * **Languages.** English, and Estonian in
@@ -108,8 +127,9 @@ request for it when the library is released.
    integration with the role Logistician and an API key (My Company →
    Integrations in the portal).
 2. Modules → Upload a module: `logilloshipping.zip` from the latest release.
-3. Configure: paste the key, Test connection, check the collection address
-   and phone, save. The sync adds the carriers, switched off.
+3. Configure, following the checklist: paste the key and save; fill in the
+   collection address and save. The sync then adds the carriers, switched
+   off.
 4. Shipping → Carriers: review the parcel terminal prices and tax, switch
    the carriers on.
 5. Products need weights and sizes.

@@ -50,10 +50,6 @@
         <source>Connected to %company%.</source>
         <target>Ühendatud: %company%.</target>
       </trans-unit>
-      <trans-unit id="988cbf5dfdf931732a6f7107912df684">
-        <source>Not connected yet: save a key to connect.</source>
-        <target>Pole veel ühendatud: ühendamiseks salvesta võti.</target>
-      </trans-unit>
       <trans-unit id="01e583fe28a1b3ba903261088e651b22">
         <source>Installed: %version%.</source>
         <target>Paigaldatud: %version%.</target>
@@ -174,10 +170,6 @@
         <source>Collection</source>
         <target>Pealekorje</target>
       </trans-unit>
-      <trans-unit id="e9bdf186b68d731cbb6116bcc0566ba3">
-        <source>Where carriers collect your parcels. Blank address fields take the shop’s address from Shop Parameters → Contact → Stores. Carriers need a contact phone to book.</source>
-        <target>Kust vedajad sinu pakid peale võtavad. Tühjad aadressiväljad võtavad poe aadressi jaotisest Poe parameetrid → Kontakt → Kauplused. Broneerimiseks vajavad vedajad kontaktisiku telefoni.</target>
-      </trans-unit>
       <trans-unit id="1c76cbfe21c6f44c1d1e59d54f3e4420">
         <source>Company</source>
         <target>Ettevõte</target>
@@ -209,14 +201,6 @@
       <trans-unit id="8bcdc441379cbf584638b0589a3f9adb">
         <source>Postcode</source>
         <target>Postiindeks</target>
-      </trans-unit>
-      <trans-unit id="d5aea6257900e0b66f0d407fbbe271aa">
-        <source>Country code</source>
-        <target>Riigikood</target>
-      </trans-unit>
-      <trans-unit id="6b82ec33b38ea5c72b4c423e616973f8">
-        <source>Two letters, such as EE.</source>
-        <target>Kaks tähte, näiteks EE.</target>
       </trans-unit>
       <trans-unit id="734654a25aabcbc8a6086c962bb8b882">
         <source>Days to prepare an order</source>
@@ -554,10 +538,6 @@
         <source>Logillo Shipping was updated to %version%.</source>
         <target>Logillo Shipping uuendati versioonile %version%.</target>
       </trans-unit>
-      <trans-unit id="07d61e04fcff78792a869c2a3c9d966a">
-        <source>Connect Logillo first:</source>
-        <target>Ühenda esmalt Logillo:</target>
-      </trans-unit>
       <trans-unit id="6abb2ef818731b0aa322d591736aa8fa">
         <source>Logillo Shipping settings</source>
         <target>Logillo Shippingu seaded</target>
@@ -606,9 +586,181 @@
         <source>Enter the Logillo API key in the settings of the Logillo Shipping module.</source>
         <target>Sisesta Logillo API-võti mooduli Logillo Shipping seadetes.</target>
       </trans-unit>
-      <trans-unit id="settings-connect">
-        <source>Connect Logillo first in the settings of the Logillo Shipping module.</source>
-        <target>Ühenda esmalt Logillo mooduli Logillo Shipping seadetes.</target>
+      <trans-unit id="v011-0">
+        <source>Fill in the collection address first — street, city, postcode and country code under Collection — and save; then sync.</source>
+        <target>Täida esmalt pealekorje aadress — tänav, linn, postiindeks ja riigikood jaotises Pealekorje — ja salvesta; seejärel sünkrooni.</target>
+      </trans-unit>
+      <trans-unit id="v011-1">
+        <source>Logillo refused the check: %reason%</source>
+        <target>Logillo lükkas kontrolli tagasi: %reason%</target>
+      </trans-unit>
+      <trans-unit id="v011-2">
+        <source>PrestaShop did not add the carrier. Sync again; see Advanced Parameters → Logs if it fails again.</source>
+        <target>PrestaShop ei lisanud vedajat. Sünkrooni uuesti; kui see jälle ebaõnnestub, vaata jaotist Täiendavad parameetrid → Logid.</target>
+      </trans-unit>
+      <trans-unit id="setup-0">
+        <source>Finish setting up Logillo Shipping to book orders:</source>
+        <target>Tellimuste broneerimiseks lõpeta Logillo Shippingu seadistamine:</target>
+      </trans-unit>
+      <trans-unit id="setup-1">
+        <source>Connected to Logillo</source>
+        <target>Logilloga ühendatud</target>
+      </trans-unit>
+      <trans-unit id="setup-2">
+        <source>%company%, %region%.</source>
+        <target>%company%, %region%.</target>
+      </trans-unit>
+      <trans-unit id="setup-3">
+        <source>Connect to Logillo</source>
+        <target>Ühenda Logilloga</target>
+      </trans-unit>
+      <trans-unit id="setup-4">
+        <source>Paste the API key of your Logillo integration below and save. The other settings open once Logillo accepts it.</source>
+        <target>Kleebi allpool oma Logillo integratsiooni API-võti ja salvesta. Ülejäänud seaded avanevad, kui Logillo võtme vastu võtab.</target>
+      </trans-unit>
+      <trans-unit id="setup-5">
+        <source>Collection address</source>
+        <target>Pealekorje aadress</target>
+      </trans-unit>
+      <trans-unit id="setup-6">
+        <source>Opens once connected.</source>
+        <target>Avaneb pärast ühendamist.</target>
+      </trans-unit>
+      <trans-unit id="setup-7">
+        <source>Fill in:</source>
+        <target>Täida:</target>
+      </trans-unit>
+      <trans-unit id="setup-8">
+        <source>Shipping → Carriers</source>
+        <target>Saatmine → Kullerid</target>
+      </trans-unit>
+      <trans-unit id="setup-9">
+        <source>Added by themselves once the two steps above are done.</source>
+        <target>Lisatakse ise, kui kaks ülemist sammu on tehtud.</target>
+      </trans-unit>
+      <trans-unit id="setup-10">
+        <source>Adding your carriers…</source>
+        <target>Lisan sinu vedajaid…</target>
+      </trans-unit>
+      <trans-unit id="setup-11">
+        <source>Not added yet: press Sync networks under Carriers.</source>
+        <target>Pole veel lisatud: vajuta jaotises Vedajad „Sünkrooni võrgud”.</target>
+      </trans-unit>
+      <trans-unit id="setup-12">
+        <source>None added: see the results under Carriers.</source>
+        <target>Ühtegi ei lisatud: vaata tulemusi jaotises Vedajad.</target>
+      </trans-unit>
+      <trans-unit id="setup-13">
+        <source>%added% added, none switched on yet: set their prices and switch them on in %carriers%.</source>
+        <target>%added% lisatud, ühtegi pole veel sisse lülitatud: määra nende hinnad ja lülita need sisse jaotises %carriers%.</target>
+      </trans-unit>
+      <trans-unit id="setup-14">
+        <source>%on% of %added% switched on, in %carriers%.</source>
+        <target>%on% / %added% sisse lülitatud, jaotises %carriers%.</target>
+      </trans-unit>
+      <trans-unit id="setup-15">
+        <source>Setup</source>
+        <target>Seadistamine</target>
+      </trans-unit>
+      <trans-unit id="setup-16">
+        <source>Your checkout offers Logillo.</source>
+        <target>Sinu kassa pakub Logillot.</target>
+      </trans-unit>
+      <trans-unit id="setup-17">
+        <source>Not connected yet: paste the key and save.</source>
+        <target>Pole veel ühendatud: kleebi võti ja salvesta.</target>
+      </trans-unit>
+      <trans-unit id="setup-18">
+        <source>A key ending in %end% is saved. Paste another key only to replace it.</source>
+        <target>Salvestatud on võti, mis lõpeb tähtedega %end%. Kleebi uus võti ainult siis, kui tahad selle asendada.</target>
+      </trans-unit>
+      <trans-unit id="setup-19">
+        <source>Where and when carriers collect your parcels. Logillo needs every field marked * to price and book; the fields start from your shop’s own address and contact.</source>
+        <target>Kus ja millal vedajad sinu pakid peale võtavad. Hinnastamiseks ja broneerimiseks vajab Logillo kõiki tärniga * märgitud välju; väljad on eeltäidetud sinu poe aadressi ja kontaktiga.</target>
+      </trans-unit>
+      <trans-unit id="setup-20">
+        <source>Carriers call this number on collection.</source>
+        <target>Vedajad helistavad pealekorjel sellele numbrile.</target>
+      </trans-unit>
+      <trans-unit id="setup-21">
+        <source>HH:MM</source>
+        <target>HH:MM</target>
+      </trans-unit>
+      <trans-unit id="setup-22">
+        <source>Sync networks opens once the collection address is complete.</source>
+        <target>„Sünkrooni võrgud” avaneb, kui pealekorje aadress on täidetud.</target>
+      </trans-unit>
+      <trans-unit id="setup-23">
+        <source>These were not saved; see the fields marked below:</source>
+        <target>Neid ei salvestatud; vaata allpool märgitud välju:</target>
+      </trans-unit>
+      <trans-unit id="setup-24">
+        <source>Paste the API key of your Logillo integration.</source>
+        <target>Kleebi oma Logillo integratsiooni API-võti.</target>
+      </trans-unit>
+      <trans-unit id="setup-25">
+        <source>Choose a region.</source>
+        <target>Vali piirkond.</target>
+      </trans-unit>
+      <trans-unit id="setup-26">
+        <source>Required.</source>
+        <target>Kohustuslik.</target>
+      </trans-unit>
+      <trans-unit id="setup-27">
+        <source>Enter a phone number, such as +372 5555 5555.</source>
+        <target>Sisesta telefoninumber, näiteks +372 5555 5555.</target>
+      </trans-unit>
+      <trans-unit id="setup-28">
+        <source>Enter an email address.</source>
+        <target>Sisesta e-posti aadress.</target>
+      </trans-unit>
+      <trans-unit id="setup-29">
+        <source>Choose a country.</source>
+        <target>Vali riik.</target>
+      </trans-unit>
+      <trans-unit id="setup-30">
+        <source>Not a postcode of %country%.</source>
+        <target>See pole riigi %country% postiindeks.</target>
+      </trans-unit>
+      <trans-unit id="setup-31">
+        <source>Enter a time as HH:MM, such as 14:00.</source>
+        <target>Sisesta kellaaeg kujul HH:MM, näiteks 14:00.</target>
+      </trans-unit>
+      <trans-unit id="setup-32">
+        <source>Must be later than %time%.</source>
+        <target>Peab olema hiljem kui %time%.</target>
+      </trans-unit>
+      <trans-unit id="setup-33">
+        <source>Enter a whole number.</source>
+        <target>Sisesta täisarv.</target>
+      </trans-unit>
+      <trans-unit id="setup-34">
+        <source>Enter a number.</source>
+        <target>Sisesta arv.</target>
+      </trans-unit>
+      <trans-unit id="setup-35">
+        <source>Enter a number from %low% to %high%.</source>
+        <target>Sisesta arv vahemikus %low% kuni %high%.</target>
+      </trans-unit>
+      <trans-unit id="setup-36">
+        <source>Choose one of the options.</source>
+        <target>Vali üks valikutest.</target>
+      </trans-unit>
+      <trans-unit id="setup-37">
+        <source>Connect your Logillo API key.</source>
+        <target>Ühenda oma Logillo API-võti.</target>
+      </trans-unit>
+      <trans-unit id="setup-38">
+        <source>Fill in the collection address: %fields%.</source>
+        <target>Täida pealekorje aadress: %fields%.</target>
+      </trans-unit>
+      <trans-unit id="setup-39">
+        <source>Country</source>
+        <target>Riik</target>
+      </trans-unit>
+      <trans-unit id="setup-40">
+        <source>Finish setting up Logillo Shipping first: %todo%</source>
+        <target>Lõpeta esmalt Logillo Shippingu seadistamine: %todo%</target>
       </trans-unit>
     </body>
   </file>

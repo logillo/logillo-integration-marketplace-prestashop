@@ -1,5 +1,6 @@
 /**
- * The settings page: "Test connection", "Sync networks" (one check per
+ * The settings page: the fields not saved marked with why, the checklist's
+ * links to its fields, "Test connection", "Sync networks" (one check per
  * request until done; it goes on by itself when the page opens on a running
  * sync) and "Update now".
  */
@@ -50,10 +51,8 @@
         if (payload.running) {
           step();
         } else {
-          var button = document.getElementById('logillo-sync');
-          if (button) {
-            button.disabled = false;
-          }
+          // The checklist and carriers changed: show them as they are now.
+          window.location.reload();
         }
       })
       .catch(function () {
@@ -61,7 +60,47 @@
       });
   }
 
+  /** The settings page's own field: its input and the form group it sits in. */
+  function field(name) {
+    var input = document.querySelector('[name="' + name + '"]');
+    return input ? { input: input, group: input.closest('.form-group') } : null;
+  }
+
+  /** Marks each field whose value was not saved, with why, and goes to the first. */
+  function showErrors(errors) {
+    var first = null;
+    Object.keys(errors || {}).forEach(function (name) {
+      var found = field(name);
+      if (!found) {
+        return;
+      }
+      if (found.group) {
+        found.group.classList.add('has-error');
+      }
+      var help = document.createElement('p');
+      help.className = 'help-block logillo-error';
+      help.textContent = errors[name];
+      found.input.parentNode.appendChild(help);
+      first = first || found.input;
+    });
+    if (first) {
+      first.scrollIntoView({ block: 'center' });
+      first.focus();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    showErrors(settings.errors);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-logillo-field]'), function (link) {
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        var found = field(link.getAttribute('data-logillo-field'));
+        if (found) {
+          found.input.scrollIntoView({ block: 'center' });
+          found.input.focus();
+        }
+      });
+    });
     var test = document.getElementById('logillo-test');
     if (test) {
       test.addEventListener('click', function () {

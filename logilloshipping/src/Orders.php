@@ -89,8 +89,8 @@ final class Orders
             self::adopt($order);
             $row = self::row((int) $order->id);
         }
-        if (!Settings::connected()) {
-            throw new \RuntimeException($t->trans('Connect Logillo first in the settings of the Logillo Shipping module.', [], 'Modules.Logilloshipping.Admin'));
+        if ($todo = Setup::todo()) {
+            throw new \RuntimeException($t->trans('Finish setting up Logillo Shipping first: %todo%', ['%todo%' => implode(' ', $todo)], 'Modules.Logilloshipping.Admin'));
         }
         $settings = Settings::get();
         $quote = self::quoteToBook($order, $row, $settings);

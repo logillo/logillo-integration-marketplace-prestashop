@@ -45,10 +45,19 @@ final class NetworkSync
         return !empty($state['tasks']) && null !== SyncPlan::next($state['tasks']);
     }
 
-    /** Plans a sync of the shop as it is now. */
+    /**
+     * Plans a sync of the shop as it is now. Without a full collection
+     * address every check would be refused, so the sync waits for one.
+     */
     public static function start()
     {
         $settings = Settings::get();
+        $blank = PriceRequest::missing_pickup($settings);
+        if ($blank) {
+            self::save(['started' => time(), 'finished' => 0, 'blank' => $blank, 'tasks' => []]);
+
+            return;
+        }
         $countries = Carriers::shopCountries();
         $networks = [];
         foreach ($countries as $country) {
@@ -97,14 +106,15 @@ final class NetworkSync
             foreach ((array) $state['missing_tiers'] as $tier) {
                 $made[] = Carriers::create(Carriers::COURIER, $tier, '', Carriers::name(Carriers::COURIER, $tier, ''), 0, $task['countries']);
             }
-            $task['outcome'] = in_array(0, $made, true) || !$made ? SyncPlan::NO_ANSWER : 'created';
+            $task['outcome'] = in_array(0, $made, true) || !$made ? 'not_added' : 'created';
             $task['made'] = array_map(static function ($tier) {
                 return Carriers::name(Carriers::COURIER, $tier, '');
             }, (array) $state['missing_tiers']);
         } elseif ('deliver' === $task['outcome']) {
             $task = self::create($task);
         } else {
-            $task = SyncPlan::advance($task, self::check($task['countries'][$task['next']], $task['key']));
+            list($found, $reason) = self::check($task['countries'][$task['next']], $task['key']);
+            $task = SyncPlan::advance($task, $found, $reason);
             if ('deliver' === $task['outcome']) {
                 $task = self::create($task);
             }
@@ -121,22 +131,25 @@ final class NetworkSync
     /**
      * Whether the shop's contract delivers to a network in a country: one
      * parcel of the shop's default box priced to the network's first
-     * terminal there, always asking Logillo.
+     * terminal there, always asking Logillo. Returns the finding
+     * (SyncPlan::AVAILABLE, UNAVAILABLE, REFUSED or NO_ANSWER) and, for a
+     * refusal, Logillo's reason.
      */
     public static function check($country, $key)
     {
         $points = Logillo::lists()->points($country, $key);
         if (!$points) {
-            return SyncPlan::UNAVAILABLE;
+            return [SyncPlan::UNAVAILABLE, ''];
         }
         $settings = Settings::get();
         $request = PriceRequest::default_parcel($settings, Logillo::collectionDate($settings), (string) $points[0]['placeId']);
         if (!$request) {
-            return SyncPlan::NO_ANSWER;
+            return [SyncPlan::UNAVAILABLE, ''];
         }
         $currency = \Currency::getDefaultCurrency();
+        $check = TerminalCheck::run(Logillo::search(), $request, (string) $points[0]['id'], $currency ? $currency->iso_code : 'EUR', max(3, (int) $settings['quote_timeout']), false);
 
-        return TerminalCheck::finding(TerminalCheck::run(Logillo::search(), $request, (string) $points[0]['id'], $currency ? $currency->iso_code : 'EUR', max(3, (int) $settings['quote_timeout']), false));
+        return [TerminalCheck::finding($check), TerminalCheck::reason($check)];
     }
 
     private static function create(array $task)
@@ -144,14 +157,14 @@ final class NetworkSync
         $settings = Settings::get();
         $id = Carriers::create(Carriers::TERMINAL, '', $task['key'], Carriers::name(Carriers::TERMINAL, '', $task['network']), (float) $settings['terminal_default_price'], $task['countries']);
         if (!$id) {
-            $task['outcome'] = SyncPlan::NO_ANSWER;
+            $task['outcome'] = 'not_added';
 
             return $task;
         }
         $carrier = new \Carrier($id);
         $records = [];
         foreach ($task['seen'] as $country => $found) {
-            $check = SyncPlan::NO_ANSWER === $found ? ['status' => TerminalCheck::PENDING, 'error' => true] : ['status' => $found];
+            $check = in_array($found, [SyncPlan::NO_ANSWER, SyncPlan::REFUSED], true) ? ['status' => TerminalCheck::PENDING, 'error' => true] : ['status' => $found];
             $records[$country] = ContractCheck::after(null, $check, time());
         }
         Carriers::keepContract((int) $carrier->id_reference, $records);
@@ -182,13 +195,15 @@ final class NetworkSync
             'running' => $running,
             'done' => $done,
             'all' => $all,
-            'status' => $running
+            'status' => !empty($state['blank'])
+                ? $t->trans('Fill in the collection address first — street, city, postcode and country code under Collection — and save; then sync.', [], 'Modules.Logilloshipping.Admin')
+                : ($running
                 ? ('courier' === $next['kind']
                     ? $t->trans('Adding the courier — %done% of %all%…', ['%done%' => $done + 1, '%all%' => $all], 'Modules.Logilloshipping.Admin')
                     : $t->trans('Checking %network% in %country% — %done% of %all%…', ['%network%' => $next['network'], '%country%' => $next['countries'][$next['next']], '%done%' => $done + 1, '%all%' => $all], 'Modules.Logilloshipping.Admin'))
                 : (!empty($state['finished'])
                     ? $t->trans('Last synced %date%.', ['%date%' => \Tools::displayDate(date('Y-m-d H:i:s', (int) $state['finished']), true)], 'Modules.Logilloshipping.Admin')
-                    : $t->trans('Not synced yet.', [], 'Modules.Logilloshipping.Admin')),
+                    : $t->trans('Not synced yet.', [], 'Modules.Logilloshipping.Admin'))),
             'rows' => $rows,
         ];
     }
@@ -216,6 +231,10 @@ final class NetworkSync
                     : $t->trans('The shop has a carrier for it already.', [], 'Modules.Logilloshipping.Admin');
             case SyncPlan::UNAVAILABLE:
                 return $t->trans('Your Logillo contract does not deliver to it. Ask Logillo to add it.', [], 'Modules.Logilloshipping.Admin');
+            case SyncPlan::REFUSED:
+                return $t->trans('Logillo refused the check: %reason%', ['%reason%' => isset($task['reason']) ? $task['reason'] : ''], 'Modules.Logilloshipping.Admin');
+            case 'not_added':
+                return $t->trans('PrestaShop did not add the carrier. Sync again; see Advanced Parameters → Logs if it fails again.', [], 'Modules.Logilloshipping.Admin');
         }
 
         return $t->trans('Logillo did not answer. Sync again later.', [], 'Modules.Logilloshipping.Admin');

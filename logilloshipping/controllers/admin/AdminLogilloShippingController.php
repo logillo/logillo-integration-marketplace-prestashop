@@ -10,6 +10,7 @@ use Logillo\PrestaShop\Logillo;
 use Logillo\PrestaShop\NetworkSync;
 use Logillo\PrestaShop\OrderBox;
 use Logillo\PrestaShop\Orders;
+use Logillo\PrestaShop\Settings;
 use Logillo\PrestaShop\SettingsForm;
 use Logillo\PrestaShop\Tracking;
 use Logillo\PrestaShop\Updater;
@@ -49,7 +50,8 @@ class AdminLogilloShippingController extends ModuleAdminController
                 $this->label($id_order);
                 break;
             case 'testConnection':
-                $this->json(SettingsForm::testConnection((string) Tools::getValue('api_key'), (string) Tools::getValue('region')));
+                // An empty key field tests the key saved.
+                $this->json(SettingsForm::testConnection((string) Tools::getValue('api_key') ?: Settings::get()['api_key'], (string) Tools::getValue('region')));
                 break;
             case 'syncStart':
                 NetworkSync::start();
