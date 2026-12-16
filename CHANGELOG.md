@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- The phone field under the parcel terminal picker shows its error in red in the classic theme too.
+
 ## 0.2.2
 
 - A parcel terminal needs the customer's phone: when the delivery address has none, a required phone field shows right under the terminal picker, so the customer no longer goes back to the address step. The phone is saved onto the delivery address; an address an earlier order used stays as it was for that order.
