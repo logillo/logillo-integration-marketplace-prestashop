@@ -55,10 +55,11 @@ test('checkout shows dev\'s live courier prices, and a terminal order is placed'
 
   const terminal = (await delivery.locator('.delivery-option, .delivery-options__item, .js-delivery-option').filter({ hasText: /Demo .* parcel terminal/ }).first().innerText()).match(/Demo .* parcel terminal/)![0];
   await carrier(page, terminal).check({ force: true });
-  // Each terminal carrier has its picker; the chosen one's is shown.
-  const picker = page.getByRole('combobox', { name: 'Choose a parcel terminal' }).filter({ visible: true });
+  // Each terminal carrier has its own picker: the chosen carrier's.
+  const id = sql(`SELECT id_carrier FROM ps_carrier WHERE deleted = 0 AND name = '${terminal}'`);
+  const picker = page.locator(`#logillo-terminal-${id}-input`);
   await picker.click();
-  await page.getByRole('option').filter({ visible: true }).first().click();
+  await page.locator(`#logillo-terminal-${id}-list [role=option]`).first().click();
   await page.locator('input[name^="logillo_phone"]:visible').fill('+372 5555 5556');
   await page.locator('button[name=confirmDeliveryOption]').click();
   await placeOrder(page);
