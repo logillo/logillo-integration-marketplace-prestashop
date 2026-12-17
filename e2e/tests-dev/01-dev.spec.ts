@@ -51,7 +51,7 @@ test('checkout shows dev\'s live courier prices, and a terminal order is placed'
   await checkout(page);
   await customer(page, '');
   const delivery = page.locator('#checkout-delivery-step');
-  await expect(delivery.locator('.delivery-option, .delivery-options__item, .js-delivery-option').filter({ hasText: /^Courier/ }).first()).toContainText(/€\s?\d/);
+  await expect(delivery.locator('.delivery-option, .delivery-options__item, .js-delivery-option').filter({ hasText: /Courier, / }).first()).toContainText(/€\s?\d/);
 
   const terminal = (await delivery.locator('.delivery-option, .delivery-options__item, .js-delivery-option').filter({ hasText: /Demo .* parcel terminal/ }).first().innerText()).match(/Demo .* parcel terminal/)![0];
   await carrier(page, terminal).check({ force: true });
