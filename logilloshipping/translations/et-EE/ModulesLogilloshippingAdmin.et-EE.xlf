@@ -326,10 +326,6 @@
         <source>Connected to Logillo as %company%.</source>
         <target>Ühendatud Logilloga kui %company%.</target>
       </trans-unit>
-      <trans-unit id="77ef0dc59ddd128b23afa65361adabfc">
-        <source>Logillo did not accept the key: %reason%</source>
-        <target>Logillo ei aktsepteerinud võtit: %reason%</target>
-      </trans-unit>
       <trans-unit id="8a5dce038bedf0a1e660756147b10ef3">
         <source>Paste the API key first.</source>
         <target>Kleebi esmalt API-võti.</target>
@@ -341,10 +337,6 @@
       <trans-unit id="5e9c24f1b8003902dc686db6d98b073f">
         <source>This key isn't accepted in %region%. Check the region and the key.</source>
         <target>Piirkond %region% seda võtit ei aktsepteeri. Kontrolli piirkonda ja võtit.</target>
-      </trans-unit>
-      <trans-unit id="edefd6235d7436adc89c0a48700d600b">
-        <source>Logillo could not be reached: %reason%</source>
-        <target>Logilloga ei saanud ühendust: %reason%</target>
       </trans-unit>
       <trans-unit id="468d8dcff8c781a222f67985de2822d3">
         <source>Europe (EU North)</source>
@@ -761,6 +753,70 @@
       <trans-unit id="setup-40">
         <source>Finish setting up Logillo Shipping first: %todo%</source>
         <target>Lõpeta esmalt Logillo Shippingu seadistamine: %todo%</target>
+      </trans-unit>
+      <trans-unit id="8a7825586cc3a58cf57771b668cfaaf2">
+        <source>The delivery address has no phone number, and the parcel terminal sends its pickup code to it. Add the customer's phone to the delivery address, then book again.</source>
+        <target>Tarneaadressil pole telefoninumbrit, aga pakiautomaat saadab sellele kättesaamiskoodi. Lisa kliendi telefon tarneaadressile ja broneeri uuesti.</target>
+      </trans-unit>
+      <trans-unit id="f88fb5e8a2bc4e5dec43e08035501aa0">
+        <source>The phone number on the delivery address is not a valid number, and the parcel terminal sends its pickup code to it. Correct it on the delivery address, then book again.</source>
+        <target>Tarneaadressi telefoninumber pole kehtiv, aga pakiautomaat saadab sellele kättesaamiskoodi. Paranda see tarneaadressil ja broneeri uuesti.</target>
+      </trans-unit>
+      <trans-unit id="9935a1124871648b88359192b41c9ae5">
+        <source>The customer's parcel terminal no longer operates. Book the order in the Logillo portal, or ask the customer for another terminal.</source>
+        <target>Kliendi pakiautomaat ei tööta enam. Broneeri tellimus Logillo portaalis või palu kliendil valida teine pakiautomaat.</target>
+      </trans-unit>
+      <trans-unit id="4fdc181db91194e6fb2f01b0df5750cb">
+        <source>The parcel is over the limits of the customer's parcel terminal. Book the order in the Logillo portal, or ask the customer for another terminal.</source>
+        <target>Pakk ületab kliendi pakiautomaadi piiranguid. Broneeri tellimus Logillo portaalis või palu kliendil valida teine pakiautomaat.</target>
+      </trans-unit>
+      <trans-unit id="69580138cc8a7f616e868724fa6054d8">
+        <source>Booking this order would go over your Logillo credit limit. Contact Logillo.</source>
+        <target>Selle tellimuse broneering ületaks sinu Logillo krediidilimiidi. Võta ühendust Logilloga.</target>
+      </trans-unit>
+      <trans-unit id="29309d1ca336c48b4ddaaec69dd52fb6">
+        <source>Your Logillo account has no credit limit in this order's currency. Contact Logillo.</source>
+        <target>Sinu Logillo kontol pole selle tellimuse valuutas krediidilimiiti. Võta ühendust Logilloga.</target>
+      </trans-unit>
+      <trans-unit id="5e4c06a8ef671d4eb45a83ca0da681ea">
+        <source>The carrier needs your own commercial or pro-forma invoice for the goods. Book the order in the Logillo portal and attach the invoice there.</source>
+        <target>Vedaja vajab kaupade kohta sinu enda müügi- või proformaarvet. Broneeri tellimus Logillo portaalis ja lisa arve seal.</target>
+      </trans-unit>
+      <trans-unit id="69d152e41513ba38bc9679e9ca1d16ac">
+        <source>Logillo did not accept the API key. Check it in Logillo Shipping settings.</source>
+        <target>Logillo ei aktsepteerinud API-võtit. Kontrolli seda Logillo Shippingu seadetes.</target>
+      </trans-unit>
+      <trans-unit id="fb7b38864fb6d24a0916488e68df1184">
+        <source>Logillo could not be reached. Try again in a moment.</source>
+        <target>Logilloga ei saanud ühendust. Proovi hetke pärast uuesti.</target>
+      </trans-unit>
+      <trans-unit id="af7146ed6cc63fd77f94c08f24827827">
+        <source>%reason% If this repeats, contact Logillo and quote: %code%</source>
+        <target>%reason% Kui see kordub, võta ühendust Logilloga ja too ära: %code%</target>
+      </trans-unit>
+      <trans-unit id="edaac954cd066e6178078707f38b27c9">
+        <source>Logillo did not answer in time, and the booking may have been made. Book again: the order gets that booking, never a second one.</source>
+        <target>Logillo ei vastanud õigel ajal ja broneering võib olla tehtud. Broneeri uuesti: tellimus saab selle broneeringu, mitte teist.</target>
+      </trans-unit>
+      <trans-unit id="e88b3771bda35132a36239f1fa7e1f2f">
+        <source>Logillo did not answer in time. Try again in a moment.</source>
+        <target>Logillo ei vastanud õigel ajal. Proovi hetke pärast uuesti.</target>
+      </trans-unit>
+      <trans-unit id="74b62d2347adcf7dd6c34baa1a222995">
+        <source>The carrier says: %reasons%</source>
+        <target>Vedaja vastus: %reasons%</target>
+      </trans-unit>
+      <trans-unit id="cab74208cce6967ecadf53955e83edd1">
+        <source>Press Save to connect the shop with it.</source>
+        <target>Vajuta Salvesta, et pood sellega ühendada.</target>
+      </trans-unit>
+      <trans-unit id="2343f0ee92748d788b2ab127465396a9">
+        <source>Save the new key first: Sync networks uses the saved one.</source>
+        <target>Salvesta esmalt uus võti: „Sünkrooni võrgud“ kasutab salvestatud võtit.</target>
+      </trans-unit>
+      <trans-unit id="b69980a8bedc35cedb2246687c375ffd">
+        <source>The courier is offered at Logillo's live price or at your own (Courier prices, below); a parcel terminal carrier always at the price you set in Shipping → Carriers, never at Logillo's.</source>
+        <target>Kullerit pakutakse Logillo jooksva hinnaga või sinu enda hinnaga (Kulleri hinnad, allpool); pakiautomaadi vedajat alati hinnaga, mille määrad menüüs Saatmine → Kullerid, mitte kunagi Logillo hinnaga.</target>
       </trans-unit>
     </body>
   </file>

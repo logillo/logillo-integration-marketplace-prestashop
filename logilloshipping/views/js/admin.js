@@ -101,22 +101,56 @@
         }
       });
     });
+    // A key or region typed in is not the shop's until saved: the test says
+    // so, and Sync networks, which uses the saved key, waits for the save.
+    var key = document.querySelector('[name="api_key"]');
+    var region = document.querySelector('[name="region"]');
+    var savedKey = key ? key.value : '';
+    var savedRegion = region ? region.value : '';
+    var sync = document.getElementById('logillo-sync');
+    var held = false;
+    function unsaved() {
+      return (key ? key.value : '') !== savedKey || (region ? region.value : '') !== savedRegion;
+    }
+    function markUnsaved() {
+      if (!sync) {
+        return;
+      }
+      // Only a button held here is let go here.
+      if (unsaved() && !sync.disabled) {
+        sync.disabled = held = true;
+      } else if (!unsaved() && held) {
+        sync.disabled = held = false;
+      }
+      var hint = document.getElementById('logillo-sync-unsaved');
+      if (!hint) {
+        hint = document.createElement('span');
+        hint.id = 'logillo-sync-unsaved';
+        hint.className = 'text-danger';
+        hint.style.marginLeft = '8px';
+        sync.parentNode.insertBefore(hint, sync.nextSibling);
+      }
+      hint.textContent = unsaved() ? labels.saveFirst || '' : '';
+    }
+    [key, region].forEach(function (input) {
+      if (input) {
+        input.addEventListener('input', markUnsaved);
+        input.addEventListener('change', markUnsaved);
+      }
+    });
     var test = document.getElementById('logillo-test');
     if (test) {
       test.addEventListener('click', function () {
         text('logillo-test-result', labels.checking || '');
-        var key = document.querySelector('[name="api_key"]');
-        var region = document.querySelector('[name="region"]');
         call('testConnection', { api_key: key ? key.value : '', region: region ? region.value : '' })
           .then(function (answer) {
-            text('logillo-test-result', answer.message || '');
+            text('logillo-test-result', (answer.message || '') + (answer.ok && unsaved() ? ' ' + (labels.saveToUse || '') : ''));
           })
           .catch(function () {
             text('logillo-test-result', labels.failed || '');
           });
       });
     }
-    var sync = document.getElementById('logillo-sync');
     if (sync) {
       sync.addEventListener('click', function () {
         sync.disabled = true;

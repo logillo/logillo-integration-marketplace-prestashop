@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.4
+
+- A refused booking says what to do in plain words — add the customer's phone to the delivery address, choose another terminal, contact Logillo — and gives the carrier's own reason; any other refusal ends with the code and request id to quote to Logillo. The same words show for a label, a status and the API key on the settings page.
+- A booking error is shown in full on the order page, no longer folded behind "Read More"; booking many orders at once shows one line per order.
+- The module's notes — a refused booking, a new price, the booking, each status — go into the order's own note, which the order page shows.
+- An order whose price Logillo no longer takes (the service switched off, the offer replaced or run out) is priced again and booked at once, instead of failing until the price ran out.
+- A booking that got no answer in time says it may have been made: booking again gives the order that booking, never a second one.
+- After changing region, the shop reads only the new region's parcel terminals and prices.
+- The settings page says to save a new key after testing it, and Sync networks waits for the save; it also says the courier is priced live and parcel terminals at your own price.
+
 ## 0.2.3
 
 - The phone field under the parcel terminal picker shows its error in red in the classic theme too.

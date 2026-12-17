@@ -1,7 +1,7 @@
 <?php
 namespace Logillo\PrestaShop\Controller;
 
-use Logillo\Marketplace\ApiError;
+use Logillo\PrestaShop\ErrorText;
 use Logillo\PrestaShop\Logillo;
 use Logillo\PrestaShop\Orders;
 use PrestaShopBundle\Controller\Admin\FrameworkBundleAdminController;
@@ -30,14 +30,15 @@ class BulkBookController extends FrameworkBundleAdminController
                 $row = Orders::book($order);
                 $booked[] = $order->reference . ': ' . $row['booking_number'];
             } catch (\Exception $e) {
-                $failed[] = $order->reference . ': ' . ($e instanceof ApiError ? $e->describe() : $e->getMessage());
+                $failed[] = $order->reference . ': ' . ErrorText::of($e, true);
             }
         }
         if ($booked) {
             $this->addFlash('success', $t->trans('Booked with Logillo: %orders%', ['%orders%' => implode(', ', $booked)], 'Modules.Logilloshipping.Admin'));
         }
-        if ($failed) {
-            $this->addFlash('error', $t->trans('Not booked: %orders%', ['%orders%' => implode('; ', $failed)], 'Modules.Logilloshipping.Admin'));
+        // One message per order: the back office folds a message taller than five lines into "Read More".
+        foreach ($failed as $reason) {
+            $this->addFlash('error', $t->trans('Not booked: %orders%', ['%orders%' => $reason], 'Modules.Logilloshipping.Admin'));
         }
 
         return $this->redirectToRoute('admin_orders_index');

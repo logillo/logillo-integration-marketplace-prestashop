@@ -72,6 +72,13 @@ final class Orders
     }
 
     /**
+     * Logillo's refusals of the price booked rather than of the order: the
+     * service was switched off, or the carrier replaced, refused or let run
+     * out the offer. Another price for the order can be booked.
+     */
+    const PRICE_REFUSED = ['SERVICE_NOT_ACTIVE', 'QUOTE_SUPERSEDED', 'QUOTE_REFUSED', 'QUOTE_EXPIRED'];
+
+    /**
      * Books the order with Logillo. An order a Logillo carrier did not take
      * at checkout is priced now and takes the cheapest service. Booking twice
      * returns the first booking.
@@ -96,9 +103,7 @@ final class Orders
         $quote = self::quoteToBook($order, $row, $settings);
         $address = new \Address((int) $order->id_address_delivery);
         $customer = new \Customer((int) $order->id_customer);
-        $body = BookingRequest::build(
-            $quote,
-            [
+        $party = [
                 // The order's own reference is random: a retry returns its booking.
                 'idempotency_key' => 'ps-' . \Tools::getShopDomain() . '-' . $order->id . '-' . $order->reference,
                 'reference' => (string) $order->reference,
@@ -107,17 +112,27 @@ final class Orders
                 'phone' => '' !== trim((string) $address->phone_mobile) ? (string) $address->phone_mobile : (string) $address->phone,
                 'email' => (string) $customer->email,
                 'terminal' => Carriers::TERMINAL === $row['kind'],
-            ],
-            $settings,
-            Logillo::timezone()
-        );
-        Logillo::log(sprintf('Booking order %s on quote %s.', $order->reference, $quote['id']));
+        ];
+        $send = static function (array $quote) use ($order, $party, $settings) {
+            Logillo::log(sprintf('Booking order %s on quote %s.', $order->reference, $quote['id']));
+
+            return Logillo::api()->book(BookingRequest::build($quote, $party, $settings, Logillo::timezone()));
+        };
         try {
-            $answer = Logillo::api()->book($body);
+            $answer = $send($quote);
         } catch (ApiError $e) {
-            self::note($order, $t->trans('Logillo booking failed: %reason%', ['%reason%' => $e->describe()], 'Modules.Logilloshipping.Admin'));
-            Logillo::log(sprintf('Booking order %s failed: %s', $order->reference, $e->describe()), 'error');
-            throw $e;
+            if (!in_array($e->error_code, self::PRICE_REFUSED, true)) {
+                self::failed($order, $e);
+            }
+            // Logillo refused the price itself: the order is priced again and
+            // booked once more.
+            Logillo::log(sprintf('Booking order %s: %s; pricing it again.', $order->reference, $e->describe()));
+            $quote = self::quoteToBook($order, $row, $settings, true);
+            try {
+                $answer = $send($quote);
+            } catch (ApiError $again) {
+                self::failed($order, $again);
+            }
         }
         $booked = BookingRequest::outcome($answer);
         if (!$booked) {
@@ -151,16 +166,26 @@ final class Orders
         return self::row((int) $order->id);
     }
 
-    /** A private message on the order, which the shop sees in its order history. */
+    /** Notes and logs a refused booking, and throws it on. */
+    private static function failed(\Order $order, ApiError $e)
+    {
+        self::note($order, Logillo::translator()->trans('Logillo booking failed: %reason%', ['%reason%' => ErrorText::of($e, true)], 'Modules.Logilloshipping.Admin'));
+        Logillo::log(sprintf('Booking order %s failed: %s', $order->reference, $e->describe()), 'error');
+        throw $e;
+    }
+
+    /**
+     * A dated line added to the order's own note, which the order page shows
+     * (a private order message it does not). One statement appends it, so a
+     * line written at the same time is kept, and the shop's own text is left
+     * as it is: only the line is cleaned.
+     */
     public static function note(\Order $order, $text)
     {
-        $message = new \Message();
-        $message->id_order = (int) $order->id;
-        $message->id_cart = (int) $order->id_cart;
-        $message->id_customer = (int) $order->id_customer;
-        $message->message = \Tools::substr($text, 0, 1600);
-        $message->private = 1;
-        $message->add();
+        $db = \Db::getInstance();
+        $line = pSQL(date('Y-m-d H:i') . ' ' . strip_tags((string) $text), true);
+        $db->execute('UPDATE `' . _DB_PREFIX_ . 'orders` SET `note` = IF(TRIM(COALESCE(`note`, \'\')) = \'\', \'' . $line . '\', CONCAT(`note`, \'\\n\', \'' . $line . '\')) WHERE `id_order` = ' . (int) $order->id);
+        $order->note = (string) $db->getValue('SELECT `note` FROM `' . _DB_PREFIX_ . 'orders` WHERE `id_order` = ' . (int) $order->id, false);
     }
 
     /** An order another carrier took at checkout: booked with the courier, priced at booking. */
@@ -181,9 +206,10 @@ final class Orders
      * The checkout quote while it holds, its collection date is still to come
      * and no other order booked it; otherwise the order priced again for the
      * next collection date. An order to a parcel terminal is priced to that
-     * terminal and books a quote for it.
+     * terminal and books a quote for it. $again prices the order again
+     * whatever its checkout quote.
      */
-    private static function quoteToBook(\Order $order, array $row, array $settings)
+    private static function quoteToBook(\Order $order, array $row, array $settings, $again = false)
     {
         $t = Logillo::translator();
         $chosen = $row['chosen'];
@@ -192,7 +218,7 @@ final class Orders
             throw new \RuntimeException($t->trans('The order names no parcel terminal.', [], 'Modules.Logilloshipping.Admin'));
         }
         $earliest = Logillo::collectionDate($settings)->format('Y-m-d');
-        if (isset($chosen['quote_id']) && Quote::still_bookable($chosen, $earliest, time()) && !self::bookedByAnother($chosen['quote_id'], (int) $order->id)) {
+        if (!$again && isset($chosen['quote_id']) && Quote::still_bookable($chosen, $earliest, time()) && !self::bookedByAnother($chosen['quote_id'], (int) $order->id)) {
             return ['id' => $chosen['quote_id']] + $chosen;
         }
 

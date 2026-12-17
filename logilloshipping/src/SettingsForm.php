@@ -53,6 +53,8 @@ final class SettingsForm
                 'checking' => $t->trans('Checking…', [], $d),
                 'failed' => $t->trans('The check could not run.', [], $d),
                 'stopped' => $t->trans('The sync stopped. Press Sync networks to go on.', [], $d),
+                'saveToUse' => $t->trans('Press Save to connect the shop with it.', [], $d),
+                'saveFirst' => $t->trans('Save the new key first: Sync networks uses the saved one.', [], $d),
             ],
         ]]);
 
@@ -230,7 +232,7 @@ final class SettingsForm
         ]];
         $forms[] = ['form' => [
             'legend' => ['title' => $t->trans('Carriers', [], $d), 'icon' => 'icon-refresh'],
-            'description' => $t->trans('Sync networks adds the courier and a carrier for each parcel terminal network your Logillo contract delivers to, switched off, for you to review in Shipping → Carriers. Carriers you have are never changed.', [], $d),
+            'description' => $t->trans('Sync networks adds the courier and a carrier for each parcel terminal network your Logillo contract delivers to, switched off, for you to review in Shipping → Carriers. Carriers you have are never changed.', [], $d) . ' ' . $t->trans("The courier is offered at Logillo's live price or at your own (Courier prices, below); a parcel terminal carrier always at the price you set in Shipping → Carriers, never at Logillo's.", [], $d),
             'input' => [
                 $text('terminal_default_price', $t->trans('The price of a parcel terminal carrier the sync adds, until you change it in Shipping → Carriers.', [], $d)),
                 ['type' => 'html', 'name' => 'logillo_sync', 'label' => '', 'html_content' => $this->syncBlock()],
@@ -395,7 +397,7 @@ final class SettingsForm
             Settings::update(['party_id' => '', 'party_name' => '']);
             Logillo::log('Connecting the key failed: ' . $e->describe(), 'error');
 
-            return $this->module->displayError($t->trans('Logillo did not accept the key: %reason%', ['%reason%' => $e->describe()], 'Modules.Logilloshipping.Admin'));
+            return $this->module->displayError(ErrorText::of($e));
         }
     }
 
@@ -423,7 +425,7 @@ final class SettingsForm
                 return ['ok' => false, 'message' => $t->trans("This key isn't accepted in %region%. Check the region and the key.", ['%region%' => $name], $d)];
             }
 
-            return ['ok' => false, 'message' => $t->trans('Logillo could not be reached: %reason%', ['%reason%' => $e->describe()], $d)];
+            return ['ok' => false, 'message' => ErrorText::of($e)];
         }
     }
 

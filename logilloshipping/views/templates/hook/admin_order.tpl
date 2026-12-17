@@ -4,7 +4,8 @@
   </div>
   <div class="card-body">
     {if $logillo.notice}
-      <div class="alert alert-{if $logillo.notice.type == 'success'}success{else}danger{/if}" role="alert"><p class="alert-text">{$logillo.notice.text|escape:'html':'UTF-8'}</p></div>
+      {* Not "alert-text": the back office folds an alert-text taller than five lines into "Read More". *}
+      <div class="alert alert-{if $logillo.notice.type == 'success'}success{else}danger{/if}" role="alert"><p class="mb-0">{$logillo.notice.text|escape:'html':'UTF-8'}</p></div>
     {/if}
     {if $logillo.updated}
       <p class="text-muted small">{l s='Logillo Shipping was updated to %version%.' sprintf=['%version%' => $logillo.updated] d='Modules.Logilloshipping.Admin'}</p>

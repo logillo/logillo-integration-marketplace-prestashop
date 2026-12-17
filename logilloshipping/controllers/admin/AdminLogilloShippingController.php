@@ -6,6 +6,7 @@
  */
 
 use Logillo\Marketplace\ApiError;
+use Logillo\PrestaShop\ErrorText;
 use Logillo\PrestaShop\Logillo;
 use Logillo\PrestaShop\NetworkSync;
 use Logillo\PrestaShop\OrderBox;
@@ -34,7 +35,11 @@ class AdminLogilloShippingController extends ModuleAdminController
         switch ($action) {
             case 'book':
                 $this->onOrder($id_order, static function (Order $order) {
-                    $row = Orders::book($order);
+                    try {
+                        $row = Orders::book($order);
+                    } catch (ApiError $e) {
+                        throw new RuntimeException(ErrorText::of($e, true), 0, $e);
+                    }
 
                     return Logillo::translator()->trans('Order %order% booked with Logillo: %number%.', ['%order%' => $order->reference, '%number%' => $row['booking_number']], 'Modules.Logilloshipping.Admin');
                 });
@@ -81,7 +86,7 @@ class AdminLogilloShippingController extends ModuleAdminController
         try {
             OrderBox::notify('success', $action($order));
         } catch (Exception $e) {
-            OrderBox::notify('error', $e instanceof ApiError ? $e->describe() : $e->getMessage());
+            OrderBox::notify('error', ErrorText::of($e));
         }
         Tools::redirectAdmin($back);
     }
@@ -96,14 +101,14 @@ class AdminLogilloShippingController extends ModuleAdminController
         try {
             $response = Logillo::api()->label($row['booking_id']);
         } catch (ApiError $e) {
-            $this->plain(502, $t->trans('The label could not be fetched: %reason%', ['%reason%' => $e->describe()], 'Modules.Logilloshipping.Admin'));
+            $this->plain(502, $t->trans('The label could not be fetched: %reason%', ['%reason%' => ErrorText::of($e)], 'Modules.Logilloshipping.Admin'));
         }
         if (202 === (int) $response['status']) {
             $retry = isset($response['headers']['retry-after']) ? (int) $response['headers']['retry-after'] : 15;
             $this->plain(202, $t->trans('The carrier is still producing the label. Try again in %seconds% seconds.', ['%seconds%' => $retry], 'Modules.Logilloshipping.Admin'));
         }
         if (200 !== (int) $response['status']) {
-            $this->plain(502, $t->trans('The label could not be fetched: %reason%', ['%reason%' => 'HTTP ' . $response['status']], 'Modules.Logilloshipping.Admin'));
+            $this->plain(502, $t->trans('The label could not be fetched: %reason%', ['%reason%' => ErrorText::of(ApiError::from_response($response))], 'Modules.Logilloshipping.Admin'));
         }
         $type = isset($response['headers']['content-type']) ? (string) $response['headers']['content-type'] : 'application/pdf';
         $extension = false !== stripos($type, 'zpl') ? 'zpl' : (false !== stripos($type, 'png') ? 'png' : 'pdf');
