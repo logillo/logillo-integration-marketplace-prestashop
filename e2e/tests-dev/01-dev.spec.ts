@@ -60,7 +60,7 @@ test('checkout shows dev\'s live courier prices, and a terminal order is placed'
   const picker = page.locator(`#logillo-terminal-${id}-input`);
   await picker.click();
   await page.locator(`#logillo-terminal-${id}-list [role=option]`).first().click();
-  await page.locator('input[name^="logillo_phone"]:visible').fill('+372 5555 5556');
+  await page.locator(`input[name="logillo_phone[${id}]"]`).fill('+372 5555 5556');
   await page.locator('button[name=confirmDeliveryOption]').click();
   await placeOrder(page);
 });
