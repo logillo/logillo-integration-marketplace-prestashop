@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5
+
+- On PrestaShop 8, "Book with Logillo" on the orders selected in the orders list books those orders. It used to book order #1 instead, whichever orders were selected.
+
 ## 0.2.4
 
 - A refused booking says what to do in plain words — add the customer's phone to the delivery address, choose another terminal, contact Logillo — and gives the carrier's own reason; any other refusal ends with the code and request id to quote to Logillo. The same words show for a label, a status and the API key on the settings page.

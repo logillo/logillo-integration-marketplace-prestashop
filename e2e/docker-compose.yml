@@ -1,0 +1,64 @@
+# The end-to-end test shop: a fresh PrestaShop with the module installed from
+# its release zip, and the library's stand-in Logillo API. Test values only,
+# made for this shop. Started by `make e2e` (e2e/run.sh).
+name: logillo-ps-e2e
+
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MYSQL_ROOT_PASSWORD: e2e-root-password
+      MYSQL_DATABASE: prestashop
+      MYSQL_USER: prestashop
+      MYSQL_PASSWORD: e2e-db-password
+    tmpfs: /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  # The stand-in API; tests script its answers through /__script.
+  mock:
+    image: php:8.3-cli
+    command: php -S 0.0.0.0:9099 /mock/mock-api.php
+    volumes:
+      - ./.mock:/mock:ro
+    ports:
+      - "${E2E_MOCK_PORT:-9199}:9099"
+
+  prestashop:
+    image: prestashop/prestashop:${E2E_PS_TAG:-9.2.1-8.3}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${E2E_PORT:-8093}:80"
+    environment:
+      DB_SERVER: db
+      DB_NAME: prestashop
+      DB_USER: prestashop
+      DB_PASSWD: e2e-db-password
+      DB_PREFIX: ps_
+      PS_INSTALL_AUTO: "1"
+      PS_DOMAIN: localhost:${E2E_PORT:-8093}
+      PS_FOLDER_ADMIN: admin-dev
+      PS_FOLDER_INSTALL: install-dev
+      PS_LANGUAGE: en
+      PS_COUNTRY: EE
+      PS_ENABLE_SSL: "0"
+      ADMIN_MAIL: admin@example.com
+      ADMIN_PASSWD: e2e-admin-password
+      # The module's test switches: the development region, and every
+      # Logillo address pointed at the stand-in.
+      LOGILLO_SHIPPING_DEV: "1"
+      LOGILLO_SHIPPING_API_BASE: http://mock:9099/api/v1
+      LOGILLO_SHIPPING_LISTS_BASE: http://mock:9099/lists/v1/
+      LOGILLO_SHIPPING_UPDATE_URL: http://mock:9099/update.json?package=logilloshipping.zip
+    volumes:
+      - shop:/var/www/html
+      - ../dist:/dist:ro
+      - ./setup.sh:/e2e-setup.sh:ro
+
+volumes:
+  shop:

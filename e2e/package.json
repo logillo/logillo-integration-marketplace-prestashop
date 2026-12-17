@@ -1,0 +1,11 @@
+{
+  "name": "logillo-shipping-prestashop-e2e",
+  "private": true,
+  "description": "End-to-end tests of the module in a real browser, against the stand-in Logillo API.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

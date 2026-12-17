@@ -164,6 +164,22 @@ make test   # release facts; the shared core's tests are the library's
 make lint
 ```
 
+End to end in a real browser (Playwright, `e2e/`): a fresh PrestaShop with the module
+installed from its zip, beside the library's stand-in API, driven as a
+merchant and a customer would — connect, set up, sync, switch the carriers on, check out
+with a parcel terminal picked by mouse, book, label, status, refusals and the
+bulk action. Every push runs it on GitHub Actions (PrestaShop 9.2 and 8.2); a failed run
+keeps the screenshots, video and trace as an artifact.
+
+```sh
+make e2e                     # a fresh shop each run (Docker, Node)
+AGAIN=1 KEEP=1 e2e/run.sh    # while writing tests: from the last run's snapshot, shop left up
+```
+
+The stand-in answers what a test scripts (`POST /__script`, see the library's
+`dev/mock-api.php`), so each refusal path is tested, not just bookings that
+work.
+
 Test shops, against the library's mock API (its `dev/mock-api.php`, from the
 library's checkout next to this one, run inside
 the shop container with `php -S 0.0.0.0:9099 /tmp/mock-api.php`; never book

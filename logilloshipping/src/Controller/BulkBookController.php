@@ -21,7 +21,10 @@ class BulkBookController extends FrameworkBundleAdminController
         $t = Logillo::translator();
         $booked = [];
         $failed = [];
-        foreach ((array) $request->request->all('order_orders_bulk') as $id) {
+        // The ticked orders, read from the whole form: all() takes a key only
+        // from Symfony 5 on, and PrestaShop 8 runs Symfony 4.4.
+        $posted = $request->request->all();
+        foreach (isset($posted['order_orders_bulk']) ? (array) $posted['order_orders_bulk'] : [] as $id) {
             $order = new \Order((int) $id);
             if (!\Validate::isLoadedObject($order)) {
                 continue;

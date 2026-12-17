@@ -1,4 +1,4 @@
-.PHONY: help deps lint test zip release
+.PHONY: help deps lint test zip e2e release
 
 # The release version is the module's own ($this->version).
 VERSION := $(shell sed -n "s/.*\$$this->version = '\([^']*\)';.*/\1/p" logilloshipping/logilloshipping.php)
@@ -22,6 +22,10 @@ zip: deps test ## dist/logilloshipping-<version>.zip, the file a shop uploads (w
 	rm -f dist/logilloshipping-$(VERSION).zip
 	zip -qr dist/logilloshipping-$(VERSION).zip logilloshipping -x '*.DS_Store' 'logilloshipping/config.xml' 'logilloshipping/config_*.xml'
 	@echo "dist/logilloshipping-$(VERSION).zip"
+
+e2e: zip ## End-to-end tests in a real browser on a fresh shop, against the stand-in API (e2e/run.sh)
+	cd e2e && npm ci --silent && npx playwright install chromium > /dev/null
+	MOCK=$(abspath $(MOCK)) e2e/run.sh
 
 release: zip ## Publish v<version> on GitHub: the zip and update.json, which shops' module reads
 	@php dev/release.php check
