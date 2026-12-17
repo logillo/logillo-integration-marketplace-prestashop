@@ -50,10 +50,11 @@ services:
       ADMIN_MAIL: admin@example.com
       ADMIN_PASSWD: e2e-admin-password
       # The module's test switches: the development region, and every
-      # Logillo address pointed at the stand-in.
+      # Logillo address pointed at the stand-in. E2E_API_BASE and
+      # E2E_LISTS_BASE set empty leave the region's own (the dev suite).
       LOGILLO_SHIPPING_DEV: "1"
-      LOGILLO_SHIPPING_API_BASE: http://mock:9099/api/v1
-      LOGILLO_SHIPPING_LISTS_BASE: http://mock:9099/lists/v1/
+      LOGILLO_SHIPPING_API_BASE: ${E2E_API_BASE-http://mock:9099/api/v1}
+      LOGILLO_SHIPPING_LISTS_BASE: ${E2E_LISTS_BASE-http://mock:9099/lists/v1/}
       LOGILLO_SHIPPING_UPDATE_URL: http://mock:9099/update.json?package=logilloshipping.zip
     volumes:
       - shop:/var/www/html
