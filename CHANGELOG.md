@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.6
+
+- A customer who types their phone under the parcel terminal picker and clicks Continue goes on to payment. Sometimes they were sent back to the first checkout step instead.
+
 ## 0.2.5
 
 - On PrestaShop 8, "Book with Logillo" on the orders selected in the orders list books those orders. It used to book order #1 instead, whichever orders were selected.

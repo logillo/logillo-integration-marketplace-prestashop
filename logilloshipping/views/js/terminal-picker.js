@@ -33,6 +33,12 @@
       return;
     }
     box.dataset.ready = '1';
+    // PrestaShop saves the delivery step again on any change inside it. The
+    // search and the phone need no such save (the pick has its own, the phone
+    // goes with Continue), and that save racing Continue can lose the step.
+    box.addEventListener('change', function (event) {
+      event.stopPropagation();
+    });
     var carrier = box.dataset.carrier;
     var id = 'logillo-terminal-' + carrier;
     var problem = box.querySelector('.logillo-terminal-problem');
