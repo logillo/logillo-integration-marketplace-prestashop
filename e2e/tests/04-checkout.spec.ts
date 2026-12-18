@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { carrier, checkout, customer, placeOrder } from './shop';
+import { choose, checkout, customer, placeOrder } from './shop';
 
 const delivery = (page) => page.locator('#checkout-delivery-step');
 const option = (page, name: string) => delivery(page).locator('.delivery-option, .delivery-options__item, .js-delivery-option').filter({ hasText: name });
@@ -16,7 +16,7 @@ test('checkout offers the courier at live prices and the terminal at the shop\'s
 test('a terminal order asks for the phone under the picker, and the customer picks with the mouse', async ({ page }) => {
   await checkout(page);
   await customer(page, '');
-  await carrier(page, 'Example Lockers parcel terminal').check({ force: true });
+  await choose(page, 'Example Lockers parcel terminal');
 
   const picker = page.getByRole('combobox', { name: 'Choose a parcel terminal' });
   await picker.click();
@@ -35,7 +35,7 @@ test('a terminal order asks for the phone under the picker, and the customer pic
 test('a courier order books at the speed the customer chose', async ({ page }) => {
   await checkout(page);
   await customer(page);
-  await carrier(page, 'Courier, standard').check({ force: true });
+  await choose(page, 'Courier, standard');
   await page.locator('button[name=confirmDeliveryOption]').click();
   await placeOrder(page);
 });

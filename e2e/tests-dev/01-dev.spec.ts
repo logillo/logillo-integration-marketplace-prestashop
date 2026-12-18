@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { admin, carrier, checkout, customer, field, login, newestOrder, orderPage, placeOrder, saveOf, settings, sql } from '../tests/shop';
+import { admin, choose, checkout, customer, field, login, newestOrder, orderPage, placeOrder, saveOf, settings, sql } from '../tests/shop';
 
 // Against Logillo's development API, as the test company "Plugin E2E OÜ (dev
 // test)", whose contract has only the demo carrier. Prices and terminals are
@@ -54,7 +54,7 @@ test('checkout shows dev\'s live courier prices, and a terminal order is placed'
   await expect(delivery.locator('.delivery-option, .delivery-options__item, .js-delivery-option').filter({ hasText: /Courier, / }).first()).toContainText(/€\s?\d/);
 
   const terminal = (await delivery.locator('.delivery-option, .delivery-options__item, .js-delivery-option').filter({ hasText: /Demo .* parcel terminal/ }).first().innerText()).match(/Demo .* parcel terminal/)![0];
-  await carrier(page, terminal).check({ force: true });
+  await choose(page, terminal);
   // Each terminal carrier has its own picker: the chosen carrier's.
   const id = sql(`SELECT id_carrier FROM ps_carrier WHERE deleted = 0 AND name = '${terminal}'`);
   const picker = page.locator(`#logillo-terminal-${id}-input`);

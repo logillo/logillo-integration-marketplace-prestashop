@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { admin, carrier, checkout, customer, login, placeOrder, script, sql } from './shop';
+import { admin, choose, checkout, customer, login, placeOrder, script, sql } from './shop';
 
 test('booking many orders at once says per order what happened, with the carrier\'s own reason', async ({ page, browser }) => {
   // Two courier orders, placed by a customer.
@@ -7,7 +7,7 @@ test('booking many orders at once says per order what happened, with the carrier
     const shopper = await browser.newPage();
     await checkout(shopper);
     await customer(shopper);
-    await carrier(shopper, 'Courier, economy').check({ force: true });
+    await choose(shopper, 'Courier, economy');
     await shopper.locator('button[name=confirmDeliveryOption]').click();
     await placeOrder(shopper);
     await shopper.close();

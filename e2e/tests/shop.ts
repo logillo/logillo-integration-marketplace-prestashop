@@ -102,6 +102,19 @@ export function carrier(page: Page, name: string) {
   return page.locator('.delivery-option, .delivery-options__item, .js-delivery-option').filter({ hasText: name }).locator('input[type=radio]');
 }
 
+/** Chooses a carrier and waits for PrestaShop to save the choice, as a
+ * customer would before clicking Continue: Continue during that save can lose
+ * the step. */
+export async function choose(page: Page, name: string) {
+  const radio = carrier(page, name);
+  if (await radio.isChecked()) {
+    return;
+  }
+  const saved = page.waitForResponse((r) => r.url().includes('action=selectDeliveryOption'));
+  await radio.check({ force: true });
+  await saved;
+}
+
 /** Pays by bank wire, accepts the terms and places the order. */
 export async function placeOrder(page: Page) {
   await page.getByLabel(/pay by bank wire/i).check();
